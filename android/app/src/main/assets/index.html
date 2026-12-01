@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ATLAS_BUILD="34cee6e22da8";</script>
+<script>window.ATLAS_BUILD="10f03dca2f36";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The K.I.S.S model for mastering AI</title>
@@ -115,6 +115,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px}
 .edge.dim{opacity:.05}
 #map .edge.adjin,#map .edge.adjout{stroke:var(--c);opacity:1;stroke-width:2.6;stroke-dasharray:none}
 #map .edge.adjout{stroke-dasharray:6 4}
+#map .edge.adjin,#map .edge.adjout{marker-end:url(#arrowhead)}
 .lkey{margin-right:8px;vertical-align:1px}
 .lkey line{stroke:var(--c,var(--fg));stroke-width:2.6}
 .lkey.dash line{stroke-dasharray:6 4}
@@ -1037,7 +1038,7 @@ const RAW = [
 ["reasoning","Reasoning Models","llm",7,"rlhf,incontext,mcts","Models trained with RL to think in long chains of thought before answering, trading inference compute for accuracy. OpenAI o1 (2024) and DeepSeek-R1 (2025) made this mainstream.",""],
 ["rlvr","Reinforcement Learning with Verifiable Rewards","rl",7,"rlhf,ppo","Reward the model when an answer checks out: unit tests pass or the math answer matches. GRPO estimates advantages from groups of samples without a critic.","Aᵢ = (rᵢ − mean(r)) / std(r)"],
 ["prm","Process Reward Models & Verifiers","llm",7,"rlhf,mcts","Score each reasoning step, not just the final answer, to guide search and training.",""],
-["ttscaling","Test-Time Compute Scaling","llm",7,"scaling,reasoning","Accuracy keeps improving with more thinking tokens, parallel samples, voting and search at inference time.",""],
+["ttscaling","Test-Time Compute Scaling","llm",7,"scaling,reasoning,prm","Accuracy keeps improving with more thinking tokens, parallel samples, voting and search at inference time.",""],
 ["latentreason","Latent & Looped Reasoning","llm",7,"reasoning,resnet","Reason in continuous hidden states or by looping layers instead of writing every step as text (e.g. Coconut, recurrent-depth models).",""],
 ["formalmath","Formal Math & Theorem Proving","llm",7,"reasoning,rlvr","Models write proofs in Lean that a checker verifies, reaching olympiad-level performance.",""],
 ["moemodern","Fine-Grained MoE & MLA","dl",7,"moe,kvcache","Many small routed experts plus shared experts, and multi-head latent attention that compresses the KV cache, as in DeepSeek-V3.",""],
@@ -1060,7 +1061,7 @@ const RAW = [
 ["aiscience","AI for Scientific Discovery","dl",7,"geodl,reasoning,agents","AlphaFold 3, AI co-scientist systems and automated experimentation and math discovery.",""],
 ["saes","Sparse Autoencoders & Circuits","safe",7,"mechinterp,autoenc","Dictionary learning extracts interpretable features from activations; attribution graphs trace how features combine into behaviour.",""],
 ["cotmon","Chain-of-Thought Monitoring","safe",7,"reasoning,mechinterp","Reading a model's reasoning to catch misbehaviour, and testing whether that reasoning faithfully reflects what it does.",""],
-["scalableov","Scalable Oversight & Control","safe",7,"alignment,agents","Supervising systems that may exceed us: debate, weak-to-strong generalization and AI control protocols.",""],
+["scalableov","Scalable Oversight & Control","safe",7,"alignment,agents,cotmon","Supervising systems that may exceed us: debate, weak-to-strong generalization and AI control protocols.",""],
 ["agentsafety","Agent Safety & Sandboxing","safe",7,"agents,redteam","Permissions, sandboxes, prompt-injection defenses and human approval for agents that act in the world.",""],
 ["frontierevals","Frontier Risk Evaluations","safe",7,"llmevals,governance","Testing for dangerous capabilities such as cyberoffense, bio-risk uplift, autonomy and sabotage before release.",""],
 // ---------- Applied AI ----------
@@ -1077,7 +1078,7 @@ const RAW = [
 ["industrial", "Industrial Vision & Predictive Maintenance", "app", 5, "detection,anomaly,timeseries", "Defect inspection on production lines and failure prediction from sensor data in factories and plants.", ""],
 ["cyberai", "AI for Cybersecurity", "app", 5, "anomaly,gnn,adversarial", "Detecting intrusions, malware and fraud with ML, and defending ML systems themselves.", ""],
 ["gameai", "Game AI & Procedural Generation", "app", 5, "mcts,ppo,gan", "Agents that play games and models that generate levels, assets and characters.", ""],
-["edtech", "AI Tutors & Education", "app", 7, "agents,rag,llmevals", "LLM tutors and learning tools that adapt to the learner, and how to measure that students actually learn.", ""],
+["edtech", "AI Tutors & Education", "app", 7, "agents,rag,llmevals,contexteng", "LLM tutors and learning tools that adapt to the learner, and how to measure that students actually learn.", ""],
 ["gpukernels", "GPU Kernels & Profiling", "sys", 6, "flashattn,frameworks", "Writing and tuning the kernels models run on: CUDA and Triton, tiling and fusion, memory bandwidth, profiling, and porting to other accelerators.", "time ≈ max(FLOPs / peak, bytes / bandwidth)"],
 ["llmobs", "LLM Observability & Monitoring", "llm", 7, "mlops,llmevals", "Seeing what an LLM app does in production: traces of prompts and tool calls, token and cost tracking, online evals, drift and user-feedback loops.", ""],
 ["aiplatforms", "Managed AI Platforms & Model APIs", "llm", 6, "incontext,mlops", "Building on hosted models and cloud AI services (model APIs, Bedrock, Vertex AI, Azure AI Foundry): model choice, quotas, caching, private deployment, data residency and cost.", ""],
@@ -1091,7 +1092,7 @@ const RAW = [
 ["multilingual", "Multilingual & Low-Resource NLP", "nlp", 6, "tokenization,pretrain", "Models for many languages: tokenizer fairness, cross-lingual transfer, code-switching (for example Hinglish), transliteration, and data for low-resource and Indic languages.", ""],
 ["controlgen", "Controllable & Aligned Diffusion", "gen", 6, "ldm,peft", "Steering image and video generators: ControlNet and adapters, editing, and post-training diffusion models with rewards or preferences.", ""],
 ["robotdata", "Robot Data & Teleoperation", "rl", 7, "embodied,sim2real", "Collecting and curating robot experience: teleoperation rigs, demonstration quality, sim and real data mixes, and shared dataset formats.", ""],
-["enterpriseai", "Enterprise AI Assistants", "app", 7, "rag,agents,governance", "Assistants and agents deployed inside companies: grounded in internal data, permissioned and governed.", ""]
+["enterpriseai", "Enterprise AI Assistants", "app", 7, "rag,agents,governance,mcp,contexteng,llmobs", "Assistants and agents deployed inside companies: grounded in internal data, permissioned and governed.", ""]
 ];
 
 /* ---------- Syllabus: topics to cover per node ---------- */
@@ -2824,6 +2825,9 @@ function layout(){
 
 /* ---------- Render graph ---------- */
 const svg = d3.select("#map");
+// Arrowheads for the bold links to a selected topic's direct neighbours, so the direction of a
+// link between two topics in the same column (drawn as a loop on the left) is clear.
+svg.append("defs").html(`<marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg)"/></marker>`);
 const root = svg.append("g");
 let nodeSel, edgeSel, zoom, maxLen, roleSel = null, roleColG = null, roleCol = {x0:0,x1:0,y0:0,y1:0};
 function renderGraph(){
@@ -3221,7 +3225,7 @@ function renderPanel(){
     ${pre.length?`<div class="links">${pre.map(itemHTML).join("")}</div>`:`<p class="none">Nothing. This is a starting point.</p>`}
     <h3><svg class="lkey dash" width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4"/></svg>Leads directly to</h3>
     ${kids.length?`<div class="links">${kids.map(itemHTML).join("")}</div>`:`<p class="none">Nothing yet. This is at the current frontier.</p>`}
-    <p class="none">On the map, bold lines join this topic to these: solid from what it builds on, dashed to what it leads to.</p>
+    <p class="none">On the map, bold lines with arrows join this topic to these: solid from what it builds on, dashed to what it leads to. Arrows point from a topic to what builds on it.</p>
     <div class="modes" role="group" aria-label="Highlight">
       <button data-mode="pre" aria-pressed="${state.mode==="pre"}">Learning path (${n.nAnc})</button>
       <button data-mode="kids" aria-pressed="${state.mode==="kids"}">What it unlocks (${n.nDesc})</button>
