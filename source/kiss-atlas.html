@@ -623,6 +623,11 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
 .course .ccov{font-size:.8rem;color:var(--muted);margin-top:3px}
 @media (max-width:480px){ .tabs{gap:0} .tabs button{padding:0 9px} }
 .coursepane h3 .rsecn{text-transform:none;letter-spacing:0;font-weight:500}
+.appcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.appcard .appico{flex:none;fill:var(--accent)}
+.appcard .appbody{flex:1 1 200px;display:flex;flex-direction:column;gap:2px}
+.appcard .appbody .none{margin:0;font-size:.86rem}
+.appcard .btn{display:inline-flex;align-items:center;text-decoration:none}
 .goalmark{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--accent)}
 .ctabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--surface-2);margin-bottom:8px}
 .ctabs button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;color:var(--muted)}
@@ -3716,7 +3721,7 @@ function homeHTML(){
       <p style="margin-top:10px;font-size:.86rem"><b>Capstone:</b> ${esc(now.ph[3])}</p>`:""}
       <div class="btnrow"><button class="btn primary" data-homerole="${role.id}">Open full path</button><button class="btn" data-timetable="${role.id}">Study timetable</button><button class="btn" data-goto="roles">Change role</button></div></div>`;
   } else {
-    cont = `<div class="card"><h2>Pick a role to get a learning path</h2><p class="none">22 AI roles, each with ordered phases, a capstone per phase and a check of your gaps.</p><div class="btnrow"><button class="btn primary" data-goto="roles">Choose a role</button></div></div>`;
+    cont = `<div class="card"><h2>Pick a role to get a learning path</h2><p class="none">${ROLES.length} AI roles, each with ordered phases, a capstone per phase and a check of your gaps.</p><div class="btnrow"><button class="btn primary" data-goto="roles">Choose a role</button></div></div>`;
   }
   const intro = introSeen() ? "" : `<div class="card intro"><h2>How the ${KISS_TITLE.replace("The ","").replace(" model for mastering AI","")} model works</h2>
     <p class="none">Every topic has four rungs. Move topics up the ladder.</p>
@@ -3724,11 +3729,19 @@ function homeHTML(){
     <p class="none">Open any topic and tap <b>Where am I?</b> to mark your rung. Your funnel below fills up as you go.</p>
     <div class="btnrow"><button class="btn primary" data-intro>Got it</button></div></div>`;
   const starts = ["gd","backprop","transformer","rag","reasoning","agents"].map(id=>byId.get(id));
-  return `<div class="homewrap">${intro}${whatsNewHTML()}${goalCardHTML()}${landingAccountHTML()}${getCommit() ? "" : cont}<div class="card">${funnelHTML()}</div>
+  return `<div class="homewrap">${intro}${appCardHTML()}${whatsNewHTML()}${goalCardHTML()}${landingAccountHTML()}${getCommit() ? "" : cont}<div class="card">${funnelHTML()}</div>
     <div class="card"><h3 style="margin-top:0">Good places to start</h3><div class="links">${starts.map(itemHTML).join("")}</div></div>
     <p class="foot">${nodes.length} topics · ${edges.length} links · frontier through mid-2026. ${syncFooter()}</p></div>`;
 }
 function renderHome(){ document.getElementById("home").innerHTML = homeHTML(); }
+// Link to the Android app on Google Play, shown on the website only (not inside the app).
+const PLAY_URL = "https://play.google.com/store/apps/details?id=io.github.sreekumartp.kissai.app";
+function appCardHTML(){
+  if(window.AtlasNative) return "";
+  return `<div class="card appcard"><svg class="appico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h10V5H7zm4 12h2v1h-2v-1z"/></svg>
+    <div class="appbody"><b>Get the Android app</b><span class="none">Works offline, with weekly study reminders and papers saved to read offline. Your progress syncs when you sign in.</span></div>
+    <a class="btn primary" href="${PLAY_URL}" target="_blank" rel="noopener noreferrer">Get it on Google Play ↗</a></div>`;
+}
 function homeClick(ev){
   if(ev.target.closest("[data-intro]")){ try{ localStorage.setItem("atlas-intro","1"); }catch(e){} if(state.view==="home") renderHome(); else renderPanel(); return true; }
   const g=ev.target.closest("[data-goto]"); if(g){ roleDetail=null; setView(g.dataset.goto); return true; }
