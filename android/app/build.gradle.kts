@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.sreekumartp.kissai.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 60
-        versionName = "5.19"
+        versionCode = 61
+        versionName = "5.20"
     }
 
     // Play upload key. Supplied by CI from GitHub Secrets (see playstore/README.md);

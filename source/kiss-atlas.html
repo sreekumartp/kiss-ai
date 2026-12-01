@@ -621,6 +621,8 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
 .course .cprov{font-size:.8rem}
 .course .cmeta{font-size:.74rem;color:var(--muted)}
 .course .ccov{font-size:.8rem;color:var(--muted);margin-top:3px}
+@media (max-width:480px){ .tabs{gap:0} .tabs button{padding:0 9px} }
+.coursepane h3 .rsecn{text-transform:none;letter-spacing:0;font-weight:500}
 .goalmark{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--accent)}
 .ctabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--surface-2);margin-bottom:8px}
 .ctabs button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;color:var(--muted)}
@@ -2735,7 +2737,7 @@ function phaseStatus(role){
 const WHATS_NEW = {
   release: "5.19",
   features: [
-    "Courses on every role: published online courses, certifications, roadmaps and in-person university courses and degrees, split into Online and In person.",
+    "Courses on every role and every Applied AI topic: published online courses, certifications, roadmaps and in-person university courses and degrees, split into Online and In person.",
     "New role: AI Regulatory & Compliance Specialist, with a 5-phase path from evidence and statistics to industry regulation, and what job posts ask for.",
     "New Applied AI topic: Sector AI Regulation, covering FDA rules for AI medical devices, EU medical device rules, model risk in finance, automotive safety standards and GDPR.",
     "Compare up to 3 roles side by side: time to learn at your pace, what they share, how much is left if you switch, depth differences and what job posts ask for. Tap + Compare on any role card.",
@@ -3451,7 +3453,8 @@ function openModal(id, keep=false){
   const cur = STAGE_IDX[getStage(id)];
   const pre = [...n.pre].sort((a,b)=>a.lv-b.lv), kids=[...n.kids].sort((a,b)=>a.lv-b.lv);
   const myN = getMyRes(id).length;
-  const TABS = [["ladder","Ladder"],["study","Study"],["res", myN ? `Resources · ${myN} mine` : "Resources"],["path","Path"]];
+  const nCourses = n.d==="app" && typeof CURRICULA!=="undefined" ? (CURRICULA[n.id]||[]).length : 0;
+  const TABS = [["ladder","Ladder"],["study","Study"],["res", myN ? `Resources · ${myN} mine` : "Resources"], ...(nCourses?[["courses","Courses"]]:[]), ["path","Path"]];
   if(!TABS.some(t=>t[0]===modalTab)) modalTab="ladder";
   sheet.innerHTML = `
     <button class="xbtn" id="mClose" aria-label="Close">×</button>
@@ -3486,6 +3489,7 @@ function openModal(id, keep=false){
       <h3>Search further</h3>
       <div class="searchlinks">${r.search.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)} ↗</a>`).join("")}</div>
     </div>
+    ${nCourses?`<div class="tabpane coursepane" data-pane="courses" ${modalTab==="courses"?"":"hidden"}>${coursesHTML(n.id)}</div>`:""}
     <div class="tabpane" data-pane="path" ${modalTab==="path"?"":"hidden"}>
       <h3>Builds directly on</h3>
       ${pre.length?`<div class="links">${pre.map(itemHTML).join("")}</div>`:`<p class="none">Nothing. This is a starting point.</p>`}
