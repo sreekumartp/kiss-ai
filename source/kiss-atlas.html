@@ -574,6 +574,9 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
 .cmpacts .btn{width:100%}
 .cmpacts h5{margin:0;font-size:.9rem}
 @media (max-width:700px){ .cmptray{padding:8px 10px;gap:6px} .cmptray .cmpwho{flex:1 1 100%;font-size:.8rem;gap:4px 8px} .cmptray .cmpwho>span:not(.cmphint){display:inline-flex;align-items:center;gap:4px;max-width:46%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis} .cmptray .cmphint{flex-basis:100%;font-size:.78rem} .cmptray .btn{flex:1;min-height:40px} .cmpcols,.cmpacts{grid-template-columns:1fr} .cmptab{font-size:.8rem} .cmptab tbody th{width:24%} .cmptab td b{font-size:.95rem} }
+.goallinks{display:inline-flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end}
+.goalclear{margin:10px 0 4px;padding:12px 14px;border:1px solid color-mix(in srgb,#C0392B 45%,var(--line));border-radius:10px;background:color-mix(in srgb,#C0392B 6%,var(--surface))}
+.goalclear p{margin:0 0 4px;font-size:.88rem}
 .goalmark{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--accent)}
 .ctabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--surface-2);margin-bottom:8px}
 .ctabs button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;color:var(--muted)}
@@ -2499,14 +2502,26 @@ function goalProgress(){
   else { status=`${-diff} topic${diff<-1?"s":""} behind`; cls="behind"; }
   return {c, path, plan, todo:todo.length, done:done.length, expected, week, status, cls, next:todo.find(r=>!isLearned(r.n.id))};
 }
+let goalClearAsk=false;
+// Removes the committed goal; topic progress is untouched. Turns off the native reminder too.
+function clearGoal(){
+  const prev=getCommit(); setCommit(null); goalClearAsk=false;
+  if(prev && remindOf(prev).on && hasNativeReminders()){ try{ window.AtlasNative.setReminder(false,1,9,0); }catch(e){} }
+}
+document.addEventListener("click", ev=>{
+  if(ev.target.closest("[data-goalclear]")){ goalClearAsk=!goalClearAsk; rerenderAll(); const b=document.querySelector(".goalclear [data-goalclearno]"); if(b) b.focus(); return; }
+  if(ev.target.closest("[data-goalclearno]")){ goalClearAsk=false; rerenderAll(); return; }
+  if(ev.target.closest("[data-goalclearyes]")){ clearGoal(); rerenderAll(); const c=document.querySelector(".goalcard [data-commit]"); if(c) c.focus(); return; }
+});
 function goalCardHTML(){
   const g=goalProgress(); if(g) setTimeout(pushReminderPlan, 0);
   if(!g) return `<div class="card goalcard"><h2>Set your goal</h2>
     <p class="none">Choose a role or an Applied AI area and commit to a weekly pace. Your progress is tracked against it here.</p>
     <div class="btnrow"><button class="btn primary" data-commit>Choose and commit</button></div></div>`;
   const pct=g.todo ? Math.round(g.done/g.todo*100) : 100, n=g.next;
-  return `<div class="card goalcard"><div class="herehead"><span class="youare mygoal">My goal</span><button class="linkbtn" data-commit>Change goal</button></div>
+  return `<div class="card goalcard"><div class="herehead"><span class="youare mygoal">My goal</span><span class="goallinks"><button class="linkbtn" data-commit>Change goal</button><button class="linkbtn" data-goalclear aria-expanded="${goalClearAsk}">Clear goal</button></span></div>
     <h2>${esc(g.path.name)}</h2>
+    ${goalClearAsk ? `<div class="goalclear" role="group" aria-label="Clear your goal"><p><b>Clear this goal?</b> Your topic progress, notes and rungs stay. The plan, pace${remindOf(g.c).on?", weekly reminder":""} and on-track status are removed. You can set a new goal any time.</p><div class="btnrow"><button class="btn dangerfill" data-goalclearyes>Clear goal</button><button class="btn" data-goalclearno>Keep it</button></div></div>` : ""}
     <p class="none">${g.week ? `Week ${g.week} of ${g.plan.weeks}` : `${g.plan.weeks} weeks`} · ${g.c.hpw} h/week · finish around ${fmtDate(g.plan.end)}</p>
     <div class="prog" style="--c:var(--accent)"><div class="track"><div class="fill" style="width:${pct}%"></div></div><span>${g.done} of ${g.todo} topics learned</span></div>
     <p class="gline"><span class="gstat gs-${g.cls}">${esc(g.status)}</span>${g.expected && g.cls!=="wait" && g.status!=="Goal complete" ? ` <span class="ml">The plan had ${g.expected} by now</span>` : ""}</p>
@@ -3891,7 +3906,7 @@ sheet.addEventListener("click", ev=>{
     const g=ev.target.closest("[data-cgoal]"); if(g){ commitDraft.goal=g.dataset.cgoal; const y=sheet.querySelector(".cgoals").scrollTop; sheet.innerHTML=commitHTML(); sheet.querySelector(".cgoals").scrollTop=y; return; }
     const h=ev.target.closest("[data-chpw]"); if(h){ commitDraft.hpw=+h.dataset.chpw; const y=sheet.querySelector(".cgoals").scrollTop; sheet.innerHTML=commitHTML(); sheet.querySelector(".cgoals").scrollTop=y; return; }
     if(ev.target.closest("[data-cdo]")){ doCommit(); return; }
-    if(ev.target.closest("[data-cdrop]")){ const prev=getCommit(); setCommit(null); if(prev && remindOf(prev).on && hasNativeReminders()){ try{ window.AtlasNative.setReminder(false,1,9,0); }catch(e){} } commitDraft=null; closeModal(); rerenderAll(); return; }
+    if(ev.target.closest("[data-cdrop]")){ clearGoal(); commitDraft=null; closeModal(); rerenderAll(); return; }
     return;
   }
   if(!ttGoal || modalId || !sheet.querySelector(".tt")) return;
@@ -4266,7 +4281,7 @@ const syncKey = k => typeof k==="string" && k.startsWith("atlas-") && !SYNC_SKIP
 try{
   const P = Storage.prototype, _set = P.setItem, _rem = P.removeItem;
   P.setItem = function(k,v){ _set.call(this,k,v); if(this===window.localStorage && syncKey(k)) queueSync(); if(this===window.localStorage && typeof k==="string" && (k.startsWith("atlas-stage-") || k==="atlas-commit")) queueCommunity(); };
-  P.removeItem = function(k){ _rem.call(this,k); if(this===window.localStorage && syncKey(k)) queueSync(); };
+  P.removeItem = function(k){ _rem.call(this,k); if(this===window.localStorage && syncKey(k)) queueSync(); if(this===window.localStorage && k==="atlas-commit") queueCommunity(); };
 }catch(e){}
 function localSnapshot(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(syncKey(k)) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
 // Merge device data into account data: higher rung wins, ticked subtopics combine,
