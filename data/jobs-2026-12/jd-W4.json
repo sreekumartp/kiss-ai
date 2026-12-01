@@ -1,0 +1,394 @@
+{
+ "roles": [
+  {
+   "role": "reg-specialist",
+   "title_variants": [
+    "AI Regulatory Manager",
+    "Regulatory Affairs Engineering Lead, AI/ML",
+    "Regulatory Affairs Manager (SaMD)",
+    "Head of Regulatory Affairs & Quality Control",
+    "Gen AI Validator (Model Risk Management)",
+    "Model Validation (AI/ML-enabled models)",
+    "Regulatory Affairs Specialist",
+    "Model Governance & Analysis Director"
+   ],
+   "postings": [
+    {
+     "title": "Sr. Lead Specialist, Regulatory Affairs, Cardiology",
+     "company": "GE HealthCare",
+     "location": "Waukesha, WI",
+     "region": "US",
+     "url": "https://to.indeed.com/aahcr9ddgpfq",
+     "requirements": [
+      "FDA 510(k) submissions",
+      "EU MDR technical documentation",
+      "regulatory strategy with global health authorities",
+      "software change impact assessment",
+      "post-market compliance",
+      "AI/ML-enabled medical device software",
+      "algorithm validation, clinical performance evidence, subgroup analysis",
+      "Software as a Medical Device, cybersecurity",
+      "RAC certification preferred"
+     ],
+     "posted": "2026-11-30"
+    },
+    {
+     "title": "Director, Model Governance & Analysis",
+     "company": "OneMain Financial",
+     "location": "Delaware",
+     "region": "US",
+     "url": "https://to.indeed.com/aayl6gs4qgmw",
+     "requirements": [
+      "model risk management independent validation of ML models",
+      "effective challenge of model development",
+      "back-testing, sensitivity, robustness and drift testing",
+      "gradient boosting, ensembles, cross-validation",
+      "SHAP explainability",
+      "Python and SQL, statistics",
+      "fair lending, bias and disparate impact analysis",
+      "generative AI and LLM exposure"
+     ],
+     "posted": "2026-11-30"
+    },
+    {
+     "title": "International Regulatory Affairs Specialist",
+     "company": "FotoFinder Systems (AI skin imaging)",
+     "location": "Bad Birnbach, Germany (remote or hybrid)",
+     "region": "EU",
+     "url": "https://to.indeed.com/aally9gz7gfg",
+     "requirements": [
+      "international registration dossiers",
+      "FDA 510(k) submissions and FDA communication",
+      "regulatory strategy for new markets",
+      "MDSAP and audits",
+      "Software as a Medical Device (SaMD) approvals",
+      "monitoring regulatory changes"
+     ],
+     "posted": "2026-10-01"
+    },
+    {
+     "title": "AI Governance & Evaluation",
+     "company": "Standard Chartered Bank",
+     "location": "Bengaluru",
+     "region": "IN",
+     "url": "https://to.indeed.com/aatgrcrvzx8p",
+     "requirements": [
+      "AI governance framework and risk-tier classification",
+      "regulatory compliance and audit readiness",
+      "AI evaluation: accuracy, robustness, hallucination checks",
+      "monitoring and drift detection",
+      "responsible AI: fairness, transparency, privacy",
+      "LLMs, RAG and agentic workflows",
+      "model inventory and documentation"
+     ],
+     "posted": "2026-11-26"
+    },
+    {
+     "title": "QA Applied AI Specialist (Quality & Regulatory Affairs)",
+     "company": "Zimmer Biomet",
+     "location": "Bengaluru (hybrid)",
+     "region": "IN",
+     "url": "https://to.indeed.com/aamqmdbzgwxd",
+     "requirements": [
+      "ISO 13485, ISO 14971, EU MDR/IVDR, FDA 21 CFR 820",
+      "computerised system validation (GAMP 5, CSA, 21 CFR Part 11)",
+      "LLM evaluation sets for accuracy and hallucination",
+      "RAG and agents for quality and regulatory work",
+      "EU AI Act and ISO/IEC 42001 familiarity",
+      "traceable, audit-ready documentation",
+      "Python"
+     ],
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "AI Regulatory Manager",
+     "company": "Samsung HME America",
+     "location": "Danvers, MA, US",
+     "region": "US",
+     "url": "https://www.dice.com/job-detail/bdbb5390-0a37-4d41-80e9-4875d34ba4d3",
+     "requirements": [
+      "8+ years medical device regulatory affairs, 3-5 on AI/ML imaging software or SaMD",
+      "FDA 510(k) and CE marking submissions",
+      "FDA, EU MDR, ISO 13485",
+      "standards for AI/ML software, cybersecurity, usability",
+      "AI model performance evaluation and post-market surveillance",
+      "CT, X-ray, ultrasound AI devices",
+      "manage junior regulatory and AI staff",
+      "RAC preferred"
+     ]
+    },
+    {
+     "title": "Head of Regulatory Affairs & Quality Control",
+     "company": "Hippocratic AI",
+     "location": "Menlo Park, CA, US",
+     "region": "US",
+     "url": "https://jobs.generalcatalyst.com/companies/hippocractic-ai/jobs/91441887-head-of-regulator-affairs-quality-control",
+     "requirements": [
+      "8+ years regulatory affairs in medical devices / digital health",
+      "regulatory strategy and submissions for AI-enabled SaMD",
+      "support pharma and medtech customers' compliance",
+      "work with Legal on submissions",
+      "quality control / QMS",
+      "bachelor's in life science"
+     ]
+    },
+    {
+     "title": "Model Validation",
+     "company": "Vanguard",
+     "location": "United States",
+     "region": "US",
+     "url": "https://www.themuse.com/jobs/vanguard/model-validation",
+     "requirements": [
+      "independent validation of AI/ML-enabled investment models",
+      "shape model risk framework across traditional and AI/ML models",
+      "quantitative modelling background"
+     ]
+    },
+    {
+     "title": "Regulatory Affairs Engineering Lead, AI/ML",
+     "company": "Neko Health",
+     "location": "London, UK / Stockholm (remote possible)",
+     "region": "EU",
+     "url": "https://builtinlondon.uk/job/regulatory-affairs-engineering-lead-ai-ml/10078350",
+     "requirements": [
+      "3+ years RA/QA for medical devices",
+      "EU MDR, IEC 62304, IEC 82304-1, FDA 21 CFR 820 or UK MDR",
+      "EU AI Act and FDA AI/ML SaMD action plan",
+      "embed IEC 62304 / AI Act obligations in sprints",
+      "technical files, change control, post-market surveillance",
+      "ISO 14971, IEC 81001-5-1 cybersecurity a plus",
+      "audits and notified body interactions",
+      "train teams"
+     ]
+    },
+    {
+     "title": "Regulatory Affairs Manager (F/M)",
+     "company": "Median Technologies",
+     "location": "Valbonne, France",
+     "region": "EU",
+     "url": "https://mediantechnologies.recruitee.com/o/regulatory-affairs-manager-fm?lang=en",
+     "requirements": [
+      "3-5 years RA in medical devices, IVD and/or SaMD (AI cancer imaging)",
+      "FDA submissions and CE marking dossiers",
+      "intended use, indications for use, labeling",
+      "regulatory intelligence / requirements tracking",
+      "FDA Device Listing, EUDAMED, ClinicalTrials.gov",
+      "Master's or PhD in biological/medical sciences"
+     ]
+    },
+    {
+     "title": "Gen AI Validator, Officer (Hybrid)",
+     "company": "Citi",
+     "location": "Mumbai, India",
+     "region": "IN",
+     "url": "https://jobs.citi.com/job/mumbai/gen-ai-validator-officer-hybrid/287/101044081808",
+     "requirements": [
+      "4+ years analytics in financial services, 2+ in GenAI / agentic AI / ML",
+      "independent review and challenge of AI within Model Risk Management",
+      "understanding of generative AI risks and mitigants",
+      "work with developers, governance, internal audit, regulators"
+     ]
+    },
+    {
+     "title": "Lead Regulatory Affairs Specialist",
+     "company": "Dozee",
+     "location": "Bengaluru, India",
+     "region": "IN",
+     "url": "https://jobera.com/job/dozee-lead-regulatory-affairs-specialist-def370cc/",
+     "requirements": [
+      "FDA 510(k) and Q-Sub for SaMD",
+      "EU MDD/MDR technical documentation",
+      "familiarity with EU AI Act considerations",
+      "5+ years in regulated industries"
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "skill": "Medical device software & risk standards (IEC 62304, IEC 82304-1, ISO 14971, ISO 13485)",
+     "count": 8,
+     "regions": [
+      "EU",
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "sectorreg",
+      "aicompliance"
+     ]
+    },
+    {
+     "skill": "FDA device submissions (510(k), De Novo, Q-Sub, intended use & labeling)",
+     "count": 7,
+     "regions": [
+      "EU",
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "sectorreg"
+     ]
+    },
+    {
+     "skill": "QMS, audits & quality control (ISO 13485 QMS, change control, audits)",
+     "count": 7,
+     "regions": [
+      "EU",
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "aicompliance"
+     ]
+    },
+    {
+     "skill": "Hands-on ML / quantitative background (ML algorithms, analytics, quant modelling)",
+     "count": 7,
+     "regions": [
+      "EU",
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "mlbasics"
+     ]
+    },
+    {
+     "skill": "Regulatory strategy & regulator / notified body interactions",
+     "count": 6,
+     "regions": [
+      "EU",
+      "US"
+     ],
+     "topics": [
+      "governance"
+     ]
+    },
+    {
+     "skill": "AI-specific regulation (EU AI Act, FDA AI/ML SaMD guidance, AI/ML software standards)",
+     "count": 6,
+     "regions": [
+      "EU",
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "aicompliance",
+      "sectorreg"
+     ]
+    },
+    {
+     "skill": "AI model performance evaluation & independent validation",
+     "count": 6,
+     "regions": [
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "aitesting",
+      "metrics",
+      "hyptest"
+     ]
+    },
+    {
+     "skill": "EU MDR / CE marking technical documentation (MDR, IVDR, UK MDR, EUDAMED)",
+     "count": 6,
+     "regions": [
+      "EU",
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "sectorreg"
+     ]
+    },
+    {
+     "skill": "Post-market surveillance / production monitoring of AI devices",
+     "count": 6,
+     "regions": [
+      "EU",
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "llmobs",
+      "mlops"
+     ]
+    },
+    {
+     "skill": "Generative / agentic AI risk assessment (GenAI risks and mitigants)",
+     "count": 4,
+     "regions": [
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "llmevals"
+     ]
+    },
+    {
+     "skill": "Fairness, bias and subgroup analysis (fair lending, patient subgroups)",
+     "count": 3,
+     "regions": [
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "fairness"
+     ]
+    },
+    {
+     "skill": "Medical imaging AI domain (CT, X-ray, ultrasound, cancer imaging)",
+     "count": 3,
+     "regions": [
+      "EU",
+      "US"
+     ],
+     "topics": [
+      "medai"
+     ]
+    },
+    {
+     "skill": "Device cybersecurity requirements (IEC 81001-5-1, FDA cybersecurity)",
+     "count": 3,
+     "regions": [
+      "EU",
+      "US"
+     ],
+     "topics": [
+      "aithreat"
+     ]
+    },
+    {
+     "skill": "Model risk management framework (independent review & challenge, SR 11-7-style validation)",
+     "count": 3,
+     "regions": [
+      "IN",
+      "US"
+     ],
+     "topics": [
+      "sectorreg",
+      "finance"
+     ]
+    }
+   ],
+   "soft_skills": [
+    "evidence-based challenge of model owners and developers",
+    "cross-functional work with engineering, legal, governance and internal audit",
+    "training and embedding compliance in engineering teams",
+    "managing junior regulatory staff",
+    "customer-facing compliance support (pharma/medtech clients)",
+    "clear regulatory writing for submissions and technical files"
+   ],
+   "region_specific": [
+    "US: medtech roles are FDA-first (510(k), software change assessment, AI/ML device evidence, RAC preferred); finance roles are model risk management of ML lending models, with fair lending and SHAP explainability",
+    "EU/UK: device makers want FDA and international registrations alongside EU MDR, and EU AI Act knowledge built into development; no notified-body AI Act assessor ads found yet",
+    "India: bank AI governance and model validation teams (Standard Chartered, Citi) and medtech quality & regulatory teams using AI (Zimmer Biomet), mostly in Bengaluru and Mumbai"
+   ],
+   "path_hits": [],
+   "path_unasked": [],
+   "suggestions": [],
+   "summary": "Employers want regulatory specialists who pair industry rules with enough ML to judge model evidence. Medtech roles centre on FDA 510(k) and EU MDR submissions, software change assessment and clinical validation of AI/ML devices; banks hire ML model validators and AI governance leads under model risk management, with fair lending and explainability. India's roles sit in bank AI governance hubs and medtech quality and regulatory teams."
+  }
+ ]
+}

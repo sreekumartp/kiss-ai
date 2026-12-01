@@ -1,6 +1,6 @@
 """Turn the job-posting research into the app's job-market data.
 
-Usage: python3 tools/build_jobs_data.py data/jobs-2026-11 "Nov 2026"
+Usage: python3 tools/build_jobs_data.py data/jobs-2026-12 "Dec 2026"
 
 Reads jd-*.json (one entry per role: postings, skills mapped to topic ids, region notes, summary)
 and writes the JOBS block into source/kiss-atlas.html between the JOBS-DATA markers. Topics added to the map
@@ -62,7 +62,7 @@ for path in sorted(glob.glob(os.path.join(src_dir, "jd-*.json"))):
             "skills": skills[:14],
             "notes": [n for n in r.get("region_specific", []) if n][:4],
             "summary": r.get("summary", ""),
-            "posts": [{"t": p.get("title", ""), "c": p.get("company", ""), "l": p.get("location", ""), "r": (p.get("region") or "").upper(), "u": p.get("url", "")}
+            "posts": [{"t": p.get("title", ""), "c": p.get("company", ""), "l": p.get("location", ""), "r": (p.get("region") or "").upper(), "u": p.get("url", ""), **({"d": p["posted"]} if p.get("posted") else {})}
                       for p in posts if p.get("url", "").startswith("https://")],
         }
 

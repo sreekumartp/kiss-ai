@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ATLAS_BUILD="63eef939a830";</script>
+<script>window.ATLAS_BUILD="25004f382881";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The K.I.S.S model for mastering AI</title>
@@ -2795,6 +2795,7 @@ function jobsTopicHTML(n){
   const list=jobRolesFor(n.id); if(!list.length) return "";
   return `<div class="jobline"><span class="jl">Asked for in job posts</span>${list.slice(0,6).map(x=>`<button class="jrole" data-jrole="${x.r.id}" title="Show this role">${esc(shortRole(x.r))} <b>${x.c} of ${x.n}</b></button>`).join("")}${list.length>6?`<span class="jmore">+${list.length-6} more roles</span>`:""}</div>`;
 }
+const fmtPosted = d => { const t=new Date(d+"T00:00:00"); return isNaN(t) ? d : t.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}); };
 function jobsCardLine(r){
   const j=JOBS[r.id]; if(!j || !j.skills.length) return "";
   return `<span class="rm rjob">In job posts: ${j.skills.slice(0,3).map(x=>esc(x.s.replace(/ \(.*$/,""))).join(" · ")}</span>`;
@@ -2818,7 +2819,7 @@ function jobsRoleHTML(role){
     <ol class="jskills">${top.map(skill).join("")}</ol>
     ${rest.length?`<details class="rgroup"><summary><span>More asked-for skills</span><b>${rest.length}</b></summary><ol class="jskills">${rest.map(skill).join("")}</ol></details>`:""}
     ${j.notes.length?`<h4 class="jh">By region</h4><ul class="jnotes">${j.notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
-    ${j.posts.length?`<details class="rgroup"><summary><span>Postings we read</span><b>${j.posts.length}</b></summary><ul class="jposts">${j.posts.map(p=>`<li><a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">${esc(p.t)} ↗</a><span>${esc(p.c)} · ${esc(p.l)}</span></li>`).join("")}</ul><p class="none">Postings close often, so some links may no longer work. They show what employers asked for in ${esc(JOBS_CHECKED)}.</p></details>`:""}`;
+    ${j.posts.length?`<details class="rgroup"><summary><span>Postings we read</span><b>${j.posts.length}</b></summary><ul class="jposts">${j.posts.map(p=>`<li><a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">${esc(p.t)} ↗</a><span>${esc(p.c)} · ${esc(p.l)}${p.d?` · posted ${esc(fmtPosted(p.d))}`:""}</span></li>`).join("")}</ul><p class="none">Postings close often, so some links may no longer work. They show what employers asked for in ${esc(JOBS_CHECKED)}.</p></details>`:""}`;
 }
 
 /* ---------- Model ---------- */
