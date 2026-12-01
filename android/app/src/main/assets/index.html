@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ATLAS_BUILD="57083b2c7f1d";</script>
+<script>window.ATLAS_BUILD="417145c5617d";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The K.I.S.S model for mastering AI</title>
@@ -27,6 +27,7 @@ html,body{margin:0}body{font-size:14px;-webkit-tap-highlight-color:transparent}i
   --d-math:#2F5FD0; --d-prob:#7A4BD6; --d-opt:#BE2C84; --d-sys:#5D6B80; --d-ml:#2C8540;
   --d-dl:#D2620C; --d-nlp:#08848F; --d-cv:#C53434; --d-gen:#A57E06; --d-rl:#7D5636;
   --d-llm:#DD3F74; --d-agent:#4F7A0E; --d-safe:#3B47A6; --d-app:#86198F;
+  --cmp0:#0E7490; --cmp1:#A21CAF; --cmp2:#B45309; --on-cmp:#FFFFFF;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --r-i:#7EA6FF; --r-k:#B794FF; --r-s:#4ADE9B; --r-x:#FBAF5D; --on-r:#0E1320;
@@ -35,8 +36,10 @@ html,body{margin:0}body{font-size:14px;-webkit-tap-highlight-color:transparent}i
   --d-math:#86A7FF; --d-prob:#B596FF; --d-opt:#F27DC2; --d-sys:#A3B0C4; --d-ml:#6CCB7E;
   --d-dl:#FF9F55; --d-nlp:#4FD0DA; --d-cv:#FF7F7F; --d-gen:#E6C04D; --d-rl:#CFA27C;
   --d-llm:#FF85AE; --d-agent:#A7D45A; --d-safe:#9AA6FF; --d-app:#E879F9; color-scheme:dark;
+  --cmp0:#22D3EE; --cmp1:#E879F9; --cmp2:#FBBF24; --on-cmp:#0E1320;
 }}
 :root[data-theme="dark"]{
+  --cmp0:#22D3EE; --cmp1:#E879F9; --cmp2:#FBBF24; --on-cmp:#0E1320;
   --r-i:#7EA6FF; --r-k:#B794FF; --r-s:#4ADE9B; --r-x:#FBAF5D; --on-r:#0E1320;
   --bg:#0E1320; --surface:#161E30; --surface-2:#1D2740; --fg:#E5E9F2; --muted:#98A3B8;
   --line:#2B3754; --edge:#3D4A68; --accent:#86A7FF; --on-c:#0E1320; --stripe:#131A2B;
@@ -536,6 +539,50 @@ aside .rsec h3,.rdetail .rsec h3{display:flex;flex-wrap:wrap;align-items:baselin
 .rsecn{font-size:.74rem;font-weight:500;color:var(--muted)}
 aside .rsnav{background:var(--surface);top:-18px}
 aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
+.rcwrap{position:relative;display:flex}
+.rcwrap .rcard{flex:1;padding-bottom:54px}
+.cmpchip{position:absolute;left:14px;bottom:10px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.cmpchip[aria-pressed="true"]{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--surface))}
+.cmptray{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px -4px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px 14px 0 0;background:var(--surface);box-shadow:0 -6px 18px rgba(8,12,24,.12)}
+.cmptray .cmpwho{flex:1 1 200px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.86rem;font-weight:600}
+.cmptray .cmphint{font-weight:500;color:var(--muted)}
+.cmpL{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--cc,var(--fg));color:var(--on-cmp);font-family:var(--font-mono);font-size:.7rem;font-weight:700;flex:none;vertical-align:-4px}
+.L0{--cc:var(--cmp0)} .L1{--cc:var(--cmp1)} .L2{--cc:var(--cmp2)}
+.cmp h2{font-family:var(--font-display);font-size:1.5rem;margin:4px 0 6px}
+.cmphead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.cmpsel{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 10px;border:1.5px solid var(--cc);border-radius:999px;background:var(--surface);font-weight:600;font-size:.88rem}
+.cmpsel button{min-width:32px;min-height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.1rem;cursor:pointer}
+.cmpadd{min-height:40px;max-width:100%;padding:0 10px;border:1px dashed var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:inherit;font-size:.86rem}
+.cmppace{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;font-size:.86rem;color:var(--muted)}
+.cmp .rsec h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 -16px 12px;padding:12px 16px 10px;border-bottom:1px solid var(--line);font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:700}
+.cmpscroll{overflow-x:auto;margin:0 -4px}
+.cmptab{width:100%;border-collapse:collapse;font-size:.86rem;table-layout:fixed}
+.cmptab th,.cmptab td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.cmptab thead th{font-size:.84rem;border-bottom:2px solid var(--line)}
+.cmptab thead th .cmpL{margin-right:6px}
+.cmptab tbody th{font-weight:600;color:var(--muted);font-size:.78rem;width:28%}
+.cmptab td b{font-family:var(--font-display);font-size:1.05rem}
+.cmptab td small{display:block;color:var(--muted);font-size:.74rem}
+.cmpbar{display:block;height:5px;margin-top:4px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.cmpbar span{display:block;height:100%;background:var(--cc)}
+.cmpgrp{margin-bottom:6px}
+.cmpgrp summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:.9rem;padding:8px 0}
+.cmpgrp summary .cw{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.cmpgrp summary b{font-variant-numeric:tabular-nums;color:var(--muted)}
+.cmpwhoall{display:flex;gap:3px}
+.item .cmpm{display:inline-flex;gap:2px;margin-left:6px}
+.item .cmpm i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:var(--cc);color:var(--on-cmp);font-style:normal;font-family:var(--font-mono);font-size:.58rem;font-weight:700}
+.cmpcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;padding:4px 0 10px}
+.cmpcols h5{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:.82rem}
+.cmpsw{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cmpsw li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.9rem}
+.cmpsw .cmparrow{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px}
+.cmpsw .save{color:var(--r-s);font-weight:700}
+.cmpacts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.cmpacts>div{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:10px}
+.cmpacts .btn{width:100%}
+.cmpacts h5{margin:0;font-size:.9rem}
+@media (max-width:700px){ .cmptray{padding:8px 10px;gap:6px} .cmptray .cmpwho{flex:1 1 100%;font-size:.8rem;gap:4px 8px} .cmptray .cmpwho>span:not(.cmphint){display:inline-flex;align-items:center;gap:4px;max-width:46%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis} .cmptray .cmphint{flex-basis:100%;font-size:.78rem} .cmptray .btn{flex:1;min-height:40px} .cmpcols,.cmpacts{grid-template-columns:1fr} .cmptab{font-size:.8rem} .cmptab tbody th{width:24%} .cmptab td b{font-size:.95rem} }
 .goalmark{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--accent)}
 .ctabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--surface-2);margin-bottom:8px}
 .ctabs button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;color:var(--muted)}
@@ -2349,6 +2396,7 @@ function goalPath(key){
   const g=parseGoal(key); if(!g) return null;
   if(g.kind==="role"){ const r=ROLES.find(x=>x.id===g.id); if(!r) return null;
     return {key:"role:"+r.id, kind:"role", id:r.id, name:r.name, short:shortRole(r), phases:PHASES[r.id]||[], opt:optSet(r)}; }
+  if(g.kind==="shared") return sharedPath(g.id);
   const n=byId.get(g.id); if(!n) return null;
   const set=new Set(); let f=[n];
   for(let i=0;i<3;i++){ const nf=[]; f.forEach(x=>x.pre.forEach(p=>{ if(!set.has(p)){ set.add(p); nf.push(p); } })); f=nf; }
@@ -2361,6 +2409,16 @@ function goalPath(key){
   bands.forEach(([name,fn,tb,cap])=>{ const ids=[...set].filter(x=>fn(x.lv)).sort((a,b)=>a.lv-b.lv||a.nAnc-b.nAnc).map(x=>x.id); if(ids.length) phases.push([name, ids.join(" "), tb, cap, ""]); });
   phases.push([n.label, n.id, `Explain ${n.label} to someone who works in that field`, build||`Build a working ${n.label} project`, earn?`Your work is used by ${earn}`:""]);
   return {key:"topic:"+n.id, kind:"topic", id:n.id, name:n.label, short:n.label, phases, opt:new Set()};
+}
+// Topics every one of several roles needs, as a goal path banded by level ("shared:a,b,c").
+const CMP_BANDS=[["Foundations",l=>l<=2],["Machine learning",l=>l===3],["Deep learning",l=>l===4],["Modern models",l=>l===5||l===6],["Frontier",l=>l>=7]];
+function sharedPath(idList){
+  const rs=idList.split(",").map(id=>ROLES.find(x=>x.id===id)).filter(Boolean); if(rs.length<2) return null;
+  const sets=rs.map(r=>roleTiers(r).all);
+  const shared=[...sets[0]].filter(id=>sets.every(x=>x.has(id))).map(id=>byId.get(id)).filter(Boolean); if(!shared.length) return null;
+  const phases=CMP_BANDS.map(([name,fn])=>{ const ids=shared.filter(n=>fn(n.lv)).sort((a,b)=>a.lv-b.lv||a.nAnc-b.nAnc).map(n=>n.id);
+    return ids.length ? [name, ids.join(" "), `Explain how the ${name.toLowerCase()} topics fit together`, `Build a small project that uses these ${name.toLowerCase()} topics`, ""] : null; }).filter(Boolean);
+  return {key:"shared:"+rs.map(r=>r.id).join(","), kind:"shared", id:idList, name:"Shared by "+rs.map(shortRole).join(", "), short:"Shared topics", phases, opt:new Set()};
 }
 function pathTopicIds(path){ return [...new Set(path.phases.flatMap(ph=>ph[1].split(/\s+/)))]; }
 const isLearned = id => STAGE_IDX[getStage(id)]>=1;
@@ -2425,7 +2483,7 @@ function ttHTML(path){
    <p class="ttsum">${(()=>{ const got=p.rows.filter(r=>r.learned).length; return `<b>${p.todo-got}</b> of ${p.topics} topics to learn${got?` (${got} learned)`:""}`; })()} · about <b>${p.hours} hours</b> · <b>${p.weeks} weeks</b> at ${set.hpw} h/week · finish around <b>${fmtDate(p.end)}</b></p>
    <div class="tablewrap"><table class="tttable"><thead><tr><th>When</th><th>Topic</th><th class="n">Level</th><th class="n">Hours</th><th>Status</th></tr></thead><tbody>${body}</tbody></table></div>
    <p class="note">Hours are planning estimates from each topic's level, plus ${TT_CAPSTONE} hours per capstone. Topics you already knew take no time. "Mark learned" sets the topic to the Knowledge rung.${mine?" Changing the pace here updates your commitment.":""}</p>
-   <div class="btnrow">${mine?"":`<button class="btn primary" data-commit="${path.key}">Commit to this goal</button>`}<button class="btn ${mine?"primary":""}" data-ttcopy>Copy as text</button>${window.AtlasNative?`<button class="btn" data-ttshare>Share</button>`:""}</div>
+   <div class="btnrow">${mine||path.kind==="shared"?"":`<button class="btn primary" data-commit="${path.key}">Commit to this goal</button>`}<button class="btn ${mine?"primary":""}" data-ttcopy>Copy as text</button>${window.AtlasNative?`<button class="btn" data-ttshare>Share</button>`:""}</div>
    <p class="status" id="ttStatus" role="status"></p></div>`;
 }
 function ttText(path){
@@ -2610,8 +2668,9 @@ function phaseStatus(role){
    Topics added in recent releases get a NEW tag on the map, in search and in lists, and Home shows
    a short release note until the learner taps "Got it". Update this block with each release. */
 const WHATS_NEW = {
-  release: "5.6",
+  release: "5.8",
   features: [
+    "Compare up to 3 roles side by side: time to learn at your pace, what they share, how much is left if you switch, depth differences and what job posts ask for. Tap + Compare on any role card.",
     "Job market signals: every role shows what real job postings ask for, by region, with the matching topics and how many of those skills you have. Topics show which roles ask for them, and the map marks them when a role is shown.",
     "Study groups: start or discover a group around a goal, ask to join, ask and answer questions, and share your progress and topic ladder.",
     "Commit to a goal, a role or an Applied AI area, and see on Home whether you are on track, behind or ahead.",
@@ -3339,7 +3398,7 @@ function select(id, opts={}){
   if(id && opts.pop) openModal(id);
   if(state.view==="list" && id){ const b=document.querySelector(`#list .item[data-id="${id}"]`); b && b.scrollIntoView({block:"nearest",behavior:"smooth"}); }
 }
-window.addEventListener("hashchange", ()=>{ if(location.hash==="#delete-account"){ openDeleteAccount(); return; } const h=location.hash.slice(1); if(byId.has(h) && h!==state.sel) select(h); else if(h.startsWith("role-") && h.slice(5)!==state.role && ROLES.some(r=>r.id===h.slice(5))) selectRole(h.slice(5)); });
+window.addEventListener("hashchange", ()=>{ if(location.hash==="#delete-account"){ openDeleteAccount(); return; } const h=location.hash.slice(1); if(h.startsWith("compare-")){ const ids=h.slice(8).split(",").filter(id=>ROLES.some(r=>r.id===id)).slice(0,CMP_MAX); if(ids.length>=2) cmpOpenPage(ids); return; } if(byId.has(h) && h!==state.sel) select(h); else if(h.startsWith("role-") && h.slice(5)!==state.role && ROLES.some(r=>r.id===h.slice(5))) selectRole(h.slice(5)); });
 
 /* ---------- Legend ---------- */
 const legend = document.getElementById("legend");
@@ -3564,6 +3623,7 @@ window.atlasBack = function(){
   const hd=document.querySelector("header");
   if(hd.classList.contains("searching")){ hd.classList.remove("searching"); qres.hidden=true; return true; }
   if(!qres.hidden){ qres.hidden=true; return true; }
+  if(state.view==="roles" && cmpOpen){ cmpClose(); return true; }
   if(state.view==="roles" && roleDetail){ roleDetail=null; renderRoles(); return true; }
   if(state.view==="groups" && comm.gid){ closeGroup(); return true; }
   if(state.view==="graph" && state.sel){ select(null); return true; }
@@ -3634,7 +3694,7 @@ function roleHTML(role){
     <select class="bgsel" data-bg aria-label="Your background">${bgList().map(b=>`<option value="${b.id}" ${b.id===getBg()?"selected":""}>${esc(b.name)}</option>`).join("")}</select></section>
     <section class="rsec rsec-jobs" data-sec="jobs">${jobsRoleHTML(role)}</section>
     <section class="rsec" data-sec="path"><h3>Learning path: ${(PHASES[role.id]||[]).length} phases</h3>
-    <div class="btnrow" style="margin:0 0 10px">${(()=>{ const c=getCommit(); return c && c.goal==="role:"+role.id ? `<span class="goalmark">✓ Your goal</span>` : `<button class="btn primary" data-commit="role:${role.id}">Commit to this role</button>`; })()}<button class="btn" data-timetable="role:${role.id}">Study timetable</button></div>
+    <div class="btnrow" style="margin:0 0 10px">${(()=>{ const c=getCommit(); return c && c.goal==="role:"+role.id ? `<span class="goalmark">✓ Your goal</span>` : `<button class="btn primary" data-commit="role:${role.id}">Commit to this role</button>`; })()}<button class="btn" data-timetable="role:${role.id}">Study timetable</button><button class="btn" data-cmpwith="${role.id}">Compare with…</button></div>
     <p class="none" style="margin-top:-2px">Essential topics get you started. <b>Optional</b> topics add depth: skip them now and come back when a project needs them.</p>
     <ol class="phases">${phaseStatus(role).map(({ph,ids,st,known,ess,optional,essNew,optNew},i)=>{
       const chip = id => known.has(id)?itemHTML(byId.get(id)).replace('class="item"','class="item known" title="Already covered"'):itemHTML(byId.get(id));
@@ -3661,22 +3721,134 @@ function roleHTML(role){
 let roleDetail = null;
 function renderRoles(){
   const el=document.getElementById("roles");
+  if(cmpOpen){ const ids=cmpGet(); if(ids.length>=2){ el.innerHTML=cmpHTML(ids); return; } cmpOpen=false; }
   if(isPhone() && roleDetail){ const role=ROLES.find(x=>x.id===roleDetail);
     el.innerHTML = `<div class="roleback"><button class="btn" data-roleback>‹ All roles</button><button class="btn primary" data-rolemap="${role.id}">Show on map</button></div><div class="rdetail">${roleHTML(role)}</div>`; return; }
   el.innerHTML = `<div class="rolesintro"><h2>Learning paths by role</h2><p>Each role has an ordered path of phases. Every phase lists topics to study, a teach-back to prove Knowledge, a capstone to prove Skill and a milestone for Success. Pick your background to skip what you already know.</p>
     <label class="bglabel">Your background <select class="bgsel" data-bg aria-label="Your background">${bgList().map(b=>`<option value="${b.id}" ${b.id===getBg()?"selected":""}>${esc(b.name)}</option>`).join("")}</select></label></div>` +
     Object.entries(ROLE_FAMILIES).map(([f,fname])=>`<section class="rfam"><h3>${esc(fname)}</h3><div class="rcards">${ROLES.filter(r=>r.fam===f).map(r=>{
       const need=rolePath(r), {met}=roleGap(need), core=[...need.values()].filter(x=>x===r.depth).length;
-      return `<button class="rcard${state.role===r.id?" cur":""}" data-role="${r.id}">
+      const ci=cmpGet().indexOf(r.id);
+      return `<div class="rcwrap"><button class="rcard${state.role===r.id?" cur":""}" data-role="${r.id}">
         <b>${esc(r.name)}</b><span class="rd">${esc(r.does)}</span>
         <span class="rm">${(()=>{ const ps=phaseStatus(r), tot=ps.reduce((a,x)=>a+x.ess.length,0), nw=ps.reduce((a,x)=>a+x.essNew.length,0), at=ps.findIndex(x=>x.st==="now")+1; return `${ps.length} phases · ${at?`start at phase ${at}`:"essentials covered"} · ${nw} of ${tot} essential topics new to you`; })()}</span>
         <span class="rm">Success: ${r.success.map(k=>esc(FORM[k].name)).join(" · ")}</span>
         ${jobsCardLine(r)}
         <span class="rbar"><span style="width:${Math.round(met/need.size*100)}%"></span></span>
-      </button>`; }).join("")}</div></section>`).join("");
+      </button><button class="cmpchip${ci>=0?" L"+ci:""}" data-cmp="${r.id}" aria-pressed="${ci>=0}" aria-label="${ci>=0?"Remove from comparison":"Add to comparison"}: ${esc(r.name)}">${ci>=0?`<span class="cmpL L${ci}">${CMP_L[ci]}</span> Comparing`:"+ Compare"}</button></div>`; }).join("")}</div></section>`).join("") + cmpTrayHTML();
 }
-document.getElementById("roles").addEventListener("change", ev=>{ if(ev.target.matches("[data-bg]")){ setBg(ev.target.value); renderRoles(); if(state.role) renderPanel(); } });
+
+/* ---------- Compare roles (up to 3) ----------
+   Pick roles with "+ Compare" on the role cards (remembered per device as "kiss-compare"), then
+   open a side-by-side page in the Roles view: at a glance, overlap, switching cost, paths by stage,
+   depth differences, job posts and actions. Link: #compare-a,b,c */
+const CMP_MAX=3, CMP_L="ABC";
+let cmpOpen=false, cmpMsg="";
+function cmpGet(){ try{ const v=JSON.parse(localStorage.getItem("kiss-compare")||"[]"); return Array.isArray(v) ? [...new Set(v)].filter(id=>ROLES.some(r=>r.id===id)).slice(0,CMP_MAX) : []; }catch(e){ return []; } }
+function cmpSet(a){ try{ localStorage.setItem("kiss-compare", JSON.stringify(a.slice(0,CMP_MAX))); }catch(e){} }
+function cmpGetHpw(){ try{ const v=+localStorage.getItem("kiss-cmp-hpw"); if([5,10,15,20].includes(v)) return v; }catch(e){} const c=getCommit(); return c && [5,10,15,20].includes(c.hpw) ? c.hpw : 10; }
+function cmpToggle(id){ const a=cmpGet(), i=a.indexOf(id); if(i>=0) a.splice(i,1); else if(a.length<CMP_MAX) a.push(id); else return false; cmpSet(a); return true; }
+function cmpTrayHTML(){
+  const ids=cmpGet(); if(!ids.length) return "";
+  return `<div class="cmptray" role="region" aria-label="Roles to compare"><div class="cmpwho">${ids.map((id,i)=>`<span><span class="cmpL L${i}">${CMP_L[i]}</span> ${esc(shortRole(ROLES.find(r=>r.id===id)))}</span>`).join("")}
+    <span class="cmphint">${cmpMsg || (ids.length<2 ? "Pick 1 or 2 more roles to compare" : ids.length<CMP_MAX ? "You can add 1 more" : "")}</span></div>
+    <button class="btn" data-cmpclear>Clear</button><button class="btn primary" data-cmpgo ${ids.length<2?"disabled":""}>Compare ${ids.length} role${ids.length>1?"s":""} →</button></div>`;
+}
+function cmpOpenPage(ids){
+  if(ids) cmpSet(ids); if(cmpGet().length<2) return;
+  cmpOpen=true; roleDetail=null; cmpMsg="";
+  if(state.view!=="roles") setView("roles"); else renderRoles();
+  document.getElementById("roles").scrollTop=0;
+  try{ history.replaceState(null,"","#compare-"+cmpGet().join(",")); }catch(e){}
+}
+function cmpClose(){ cmpOpen=false; if(location.hash.startsWith("#compare-")){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} } renderRoles(); }
+function cmpData(ids){
+  const hpw=cmpGetHpw();
+  return ids.map((id,i)=>{ const r=ROLES.find(x=>x.id===id), t=roleTiers(r), path=goalPath("role:"+id), need=rolePath(r), g=roleGap(need), set={hpw, opt:false, start:""};
+    return {r, i, L:CMP_L[i], t, path, need, set, plan:ttPlan(path,set), ready:Math.round(g.met/need.size*100), met:g.met, size:need.size}; });
+}
+const cmpBadge = d => `<span class="cmpL L${d.i}">${d.L}</span>`;
+function cmpChip(n, D, skip){ const who=D.filter(d=>d.t.all.has(n.id) && d.i!==skip); const opt=skip!=null && D[skip].t.opt.has(n.id);
+  let h=itemHTML(n); if(opt) h=h.replace('class="item"','class="item opt" title="Optional for this role"');
+  return who.length ? h.replace(/<\/button>$/, `<span class="cmpm" title="Also in ${who.map(d=>esc(shortRole(d.r))).join(", ")}">${who.map(d=>`<i class="L${d.i}">${d.L}</i>`).join("")}</span></button>`) : h; }
+function cmpGroups(D){
+  const m=new Map(); D.forEach(d=>d.t.all.forEach(id=>{ if(byId.has(id)) m.set(id,(m.get(id)||0)|(1<<d.i)); }));
+  const g=new Map(); m.forEach((mask,id)=>{ if(!g.has(mask)) g.set(mask,[]); g.get(mask).push(byId.get(id)); });
+  const bits=x=>[...x.toString(2)].filter(c=>c==="1").length;
+  return [...g.entries()].sort((a,b)=>bits(b[0])-bits(a[0])||a[0]-b[0]).map(([mask,list])=>({mask, who:D.filter(d=>mask&(1<<d.i)), list:list.sort((a,b)=>a.lv-b.lv||a.label.localeCompare(b.label))}));
+}
+function cmpHTML(ids){
+  const D=cmpData(ids), n=D.length, hpw=cmpGetHpw();
+  const head = `<thead><tr><th></th>${D.map(d=>`<th>${cmpBadge(d)}${esc(shortRole(d.r))}</th>`).join("")}</tr></thead>`;
+  const row = (label, f) => `<tr><th scope="row">${label}</th>${D.map(d=>`<td class="L${d.i}">${f(d)}</td>`).join("")}</tr>`;
+  const glance = `<div class="cmpscroll"><table class="cmptab">${head}<tbody>
+    ${row("Learning path", d=>`<b>${(PHASES[d.r.id]||[]).length}</b> phases`)}
+    ${row("Topics", d=>`<b>${d.t.ess.size}</b> essential<small>${d.t.opt.size} optional</small>`)}
+    ${row("New to you", d=>`<b>${d.plan.todo}</b> of ${d.plan.topics}<small>essential topics</small>`)}
+    ${row(`Time at ${hpw} h/week`, d=>`<b>${d.plan.hours} h</b><small>about ${d.plan.weeks} weeks</small>`)}
+    ${row("Your readiness", d=>`<b>${d.ready}%</b><span class="cmpbar"><span style="width:${d.ready}%"></span></span><small>${d.met} of ${d.size} at the required rung</small>`)}
+    ${row("Success looks like", d=>d.r.success.map(k=>esc(FORM[k].name)).join(", "))}
+    ${row("Most asked in job posts", d=>{ const j=JOBS[d.r.id]; return j && j.skills.length ? j.skills.slice(0,3).map(x=>esc(x.s.replace(/ \(.*$/,""))).join("<br>") : "–"; })}
+  </tbody></table></div><p class="none">Time counts essential topics you don't know yet at ${TT_HOURS[0]}–${TT_HOURS[7]} hours each, by level, plus ${TT_CAPSTONE} hours per capstone.</p>`;
+
+  const groups=cmpGroups(D);
+  const glabel = gr => gr.who.length===n ? (n===2?"Needed by both":"Needed by all 3") : gr.who.length>1 ? gr.who.map(d=>d.L).join(" + ")+" only" : "Only "+gr.who[0].L+" · "+esc(shortRole(gr.who[0].r));
+  const overlap = `<p class="none" style="margin-top:0">Every topic on the roles' learning paths, grouped by which roles need it.</p>` + groups.map((gr,k)=>`<details class="cmpgrp" ${k===0?"open":""}><summary><span class="cw"><span class="cmpwhoall">${gr.who.map(cmpBadge).join("")}</span> ${glabel(gr)}</span><b>${gr.list.length}</b></summary><div class="links">${gr.list.map(t=>itemHTML(t)).join("")}</div></details>`).join("");
+
+  const sw=[]; D.forEach(a=>D.forEach(b=>{ if(a===b) return; const known=new Set([...knownNow(b.path), ...a.t.all]); const p=ttPlan(b.path,b.set,known); sw.push({a,b,p}); }));
+  const switching = `<p class="none" style="margin-top:0">If you finish one role's path first, how much is left for another. Useful for picking a first role and a backup.</p><ul class="cmpsw">${sw.map(({a,b,p})=>{ const saved=b.plan.hours-p.hours;
+    return `<li><div class="cmparrow">${cmpBadge(a)} ${esc(shortRole(a.r))} <span aria-hidden="true">→</span> ${cmpBadge(b)} ${esc(shortRole(b.r))}</div>${p.todo} more topic${p.todo===1?"":"s"}, about <b>${p.hours} h</b> (${p.weeks} weeks) instead of ${b.plan.hours} h. ${saved>0?`<span class="save">Saves ${saved} h</span>`:""}</li>`; }).join("")}</ul>`;
+
+  const stages = CMP_BANDS.map(([name,fn])=>{ const per=D.map(d=>[...d.t.all].map(id=>byId.get(id)).filter(t=>t && fn(t.lv)).sort((a,b)=>a.lv-b.lv||a.label.localeCompare(b.label)));
+    if(per.every(x=>!x.length)) return "";
+    return `<details class="cmpgrp"><summary><span>${name}</span><span class="cw">${D.map(d=>`${cmpBadge(d)}<b>${per[d.i].length}</b>`).join(" ")}</span></summary><div class="cmpcols" style="--n:${n}">${D.map(d=>`<div><h5>${cmpBadge(d)}${esc(shortRole(d.r))}</h5>${per[d.i].length?`<div class="links">${per[d.i].map(t=>cmpChip(t,D,d.i)).join("")}</div>`:`<p class="none">No topics at this stage.</p>`}</div>`).join("")}</div></details>`; }).join("");
+
+  const RN={i:"Aware",k:"Teach",s:"Build"};
+  const union=[...new Set(D.flatMap(d=>[...d.t.all]))].map(id=>byId.get(id)).filter(Boolean);
+  const diff=union.map(t=>({t, r:D.map(d=>d.need.get(t)||null)})).filter(x=>x.r.filter(Boolean).length>=2 && new Set(x.r.filter(Boolean)).size>1).sort((a,b)=>a.t.lv-b.t.lv||a.t.label.localeCompare(b.t.label));
+  const drow = x=>`<tr><th scope="row"><button class="item" data-id="${x.t.id}" style="--c:var(--d-${x.t.d})"><span class="dot"></span>${esc(x.t.label)}</button></th>${x.r.map(r=>`<td>${r?`<span class="rk2 r-${r}">${STAGE_LETTER[r]}</span> ${RN[r]}`:"–"}</td>`).join("")}</tr>`;
+  const depth = diff.length ? `<p class="none" style="margin-top:0">Topics the roles need at different rungs: Aware (Information), Teach (Knowledge) or Build (Skill).</p><div class="cmpscroll"><table class="cmptab">${head}<tbody>${diff.slice(0,25).map(drow).join("")}</tbody></table></div>${diff.length>25?`<details class="cmpgrp"><summary><span>${diff.length-25} more topics</span></summary><div class="cmpscroll"><table class="cmptab"><tbody>${diff.slice(25).map(drow).join("")}</tbody></table></div></details>`:""}` : `<p class="none">These roles need their shared topics at the same rungs.</p>`;
+
+  const tc=D.map(d=>jobTopicCounts(d.r.id));
+  const common=union.filter(t=>tc.filter(m=>m.has(t.id)).length>=2).map(t=>({t, s:D.reduce((a,d)=>a+((tc[d.i].get(t.id)||0)/((JOBS[d.r.id]||{n:1}).n)),0)})).sort((a,b)=>b.s-a.s);
+  const jobs = `${common.length?`<p class="none" style="margin-top:0">Topics employers ask for in more than one of these roles: learn these first.</p><div class="cmpscroll"><table class="cmptab">${head}<tbody>${common.slice(0,12).map(({t})=>`<tr><th scope="row"><button class="item" data-id="${t.id}" style="--c:var(--d-${t.d})"><span class="dot"></span>${esc(t.label)}</button></th>${D.map(d=>{ const c=tc[d.i].get(t.id), j=JOBS[d.r.id]; return `<td>${c?`<b>${c}</b> of ${j.n} posts`:"–"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`:`<p class="none" style="margin-top:0">No topic is asked for in more than one of these roles' job posts.</p>`}
+    <p class="none">From the postings we read for each role, checked ${esc(JOBS_CHECKED)}. Open a role for the full job-posts section.</p>`;
+
+  const c=getCommit(), sharedOk=!!sharedPath(ids.join(","));
+  const acts = `<div class="cmpacts" style="--n:${n}">${D.map(d=>`<div class="L${d.i}"><h5>${cmpBadge(d)} ${esc(d.r.name)}</h5>${c && c.goal==="role:"+d.r.id ? `<span class="goalmark">✓ Your goal</span>` : `<button class="btn primary" data-commit="role:${d.r.id}">Commit to this role</button>`}<button class="btn" data-timetable="role:${d.r.id}">Study timetable</button><button class="btn" data-rolemap="${d.r.id}">Show on map</button></div>`).join("")}</div>
+    ${sharedOk?`<p class="none">Not sure yet? Start with the ${groups[0] && groups[0].who.length===n ? groups[0].list.length : ""} topics they all share. That time counts toward every role.</p><div class="btnrow"><button class="btn primary" data-timetable="shared:${ids.join(",")}">Start with what they share</button></div>`:""}`;
+
+  const others=ROLES.filter(r=>!ids.includes(r.id));
+  const sec=(k,title,body)=>`<section class="rsec" data-sec="${k}"><h3>${title}</h3>${body}</section>`;
+  return `<div class="cmp"><div class="roleback"><button class="btn" data-cmpback>‹ All roles</button></div>
+    <h2>Compare roles</h2>
+    <div class="cmphead">${D.map(d=>`<span class="cmpsel L${d.i}">${cmpBadge(d)}${esc(shortRole(d.r))}<button data-cmprm="${d.r.id}" aria-label="Remove ${esc(d.r.name)}">×</button></span>`).join("")}
+      ${n<CMP_MAX?`<select class="cmpadd" data-cmpadd aria-label="Add a role"><option value="">+ Add a role</option>${Object.entries(ROLE_FAMILIES).map(([f,fn])=>`<optgroup label="${esc(fn)}">${others.filter(r=>r.fam===f).map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("")}</optgroup>`).join("")}</select>`:""}</div>
+    <div class="cmppace">Your pace <div class="asseg tthpw" role="radiogroup" aria-label="Hours per week">${[5,10,15,20].map(h=>`<button type="button" role="radio" aria-checked="${hpw===h}" data-cmphpw="${h}">${h} h</button>`).join("")}</div> per week</div>
+    <nav class="rsnav" aria-label="Sections of this comparison">${[["glance","At a glance"],["overlap","Overlap"],["switch","Switching"],["stages","Paths"],["depth","Depth"],["jobs","Job posts"],["acts","Next step"]].map(([k,l])=>`<button data-rsec="${k}">${l}</button>`).join("")}</nav>
+    ${sec("glance","At a glance",glance)}
+    ${sec("overlap","What they share and what's different",overlap)}
+    ${sec("switch","Switching cost",switching)}
+    ${sec("stages","Paths side by side, by stage",`<p class="none" style="margin-top:0">Topics each role needs at each stage. Letters on a topic show which other roles need it too; dashed topics are optional.</p>${stages}`)}
+    ${sec("depth","Same topic, different depth",depth)}
+    ${sec("jobs","In job posts",jobs)}
+    ${sec("acts","Next step",acts)}
+    <p class="foot">Link to this comparison: #compare-${ids.join(",")}</p></div>`;
+}
+document.addEventListener("click", ev=>{ const b=ev.target.closest("[data-cmpwith]"); if(!b) return;
+  const a=cmpGet().filter(x=>x!==b.dataset.cmpwith); a.unshift(b.dataset.cmpwith); cmpSet(a.slice(0,CMP_MAX));
+  cmpOpen=false; roleDetail=null; cmpMsg="Pick 1 or 2 roles to compare with "+shortRole(ROLES.find(r=>r.id===b.dataset.cmpwith));
+  if(!modal.hidden) closeModal(); setView("roles"); document.getElementById("roles").scrollTop=0; });
+document.getElementById("roles").addEventListener("change", ev=>{
+  if(ev.target.matches("[data-cmpadd]") && ev.target.value){ const a=cmpGet(); if(a.length<CMP_MAX && !a.includes(ev.target.value)){ a.push(ev.target.value); cmpOpenPage(a); } return; } if(ev.target.matches("[data-bg]")){ setBg(ev.target.value); renderRoles(); if(state.role) renderPanel(); } });
 document.getElementById("roles").addEventListener("click", ev=>{
+  const el=document.getElementById("roles");
+  const ct=ev.target.closest("[data-cmp]"); if(ct){ const y=el.scrollTop; cmpMsg = cmpToggle(ct.dataset.cmp) ? "" : `You can compare up to ${CMP_MAX} roles. Remove one first.`; renderRoles(); el.scrollTop=y; return; }
+  if(ev.target.closest("[data-cmpgo]")){ cmpOpenPage(); return; }
+  if(ev.target.closest("[data-cmpclear]")){ const y=el.scrollTop; cmpSet([]); cmpMsg=""; renderRoles(); el.scrollTop=y; return; }
+  if(ev.target.closest("[data-cmpback]")){ cmpClose(); el.scrollTop=0; return; }
+  const rm=ev.target.closest("[data-cmprm]"); if(rm){ cmpSet(cmpGet().filter(x=>x!==rm.dataset.cmprm)); if(cmpGet().length<2) cmpClose(); else cmpOpenPage(); return; }
+  const hp=ev.target.closest("[data-cmphpw]"); if(hp){ const y=el.scrollTop; try{ localStorage.setItem("kiss-cmp-hpw", hp.dataset.cmphpw); }catch(e){} renderRoles(); el.scrollTop=y; return; }
   if(ev.target.closest("[data-roleback]")){ roleDetail=null; renderRoles(); document.getElementById("roles").scrollTop=0; return; }
   const m=ev.target.closest("[data-rolemap]"); if(m){ setView("graph"); selectRole(m.dataset.rolemap); return; }
   const it=ev.target.closest("[data-id]"); if(it){ openModal(it.dataset.id); return; }
@@ -3689,7 +3861,11 @@ sheet.addEventListener("click", ev=>{ const b=ev.target.closest("[data-jrole]");
 
 document.addEventListener("click", ev=>{ const b=ev.target.closest("[data-rsec]"); if(!b) return;
   const box=b.closest("#panel,#roles,.rdetail")||document, t=box.querySelector(`.rsec[data-sec="${b.dataset.rsec}"]`);
-  if(t) t.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+  if(!t) return; let sc=t.parentElement;
+  while(sc && sc!==document.body && !(sc.scrollHeight>sc.clientHeight && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc=sc.parentElement;
+  if(!sc || sc===document.body) return;
+  const nav=box.querySelector(".rsnav"), off=(nav?nav.offsetHeight:0)+12;
+  sc.scrollTo({top: sc.scrollTop + t.getBoundingClientRect().top - sc.getBoundingClientRect().top - off, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
 
 /* ---------- Offline paper events ---------- */
 sheet.addEventListener("click", ev=>{
@@ -4361,6 +4537,7 @@ function start(){
   const h = location.hash.slice(1); const first = byId.has(h)? h : null;
   const firstRole = h.startsWith("role-") && ROLES.some(r=>r.id===h.slice(5)) ? h.slice(5) : null;
   let v=null; try{ v = localStorage.getItem("atlas-view"); }catch(e){}
+  if(h.startsWith("compare-")){ const ids=decodeURIComponent(h.slice(8)).split(",").filter(id=>ROLES.some(r=>r.id===id)).slice(0,CMP_MAX); if(ids.length>=2){ cmpSet(ids); cmpOpen=true; v="roles"; } }
   if(!["home","graph","list","roles","groups"].includes(v)) v = isPhone() ? "home" : "graph";
   const r=svg.node().getBoundingClientRect(); svg.call(zoom.transform, d3.zoomIdentity.translate(r.width/2,r.height/2).scale(.7));
   setView(first||firstRole ? "graph" : v);

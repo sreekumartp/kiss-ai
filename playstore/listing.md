@@ -39,6 +39,7 @@ YOUR PROGRESS, YOUR WAY
 • Save research papers as PDFs and read them offline
 • Study groups: learn with others on the same goal, ask questions and share progress
 • Job market signals: see what real job postings ask for in each role, by region
+• Compare up to 3 roles side by side: time to learn, shared topics and switching cost
 • Back up and restore at any time
 • No ads, no tracking
 
