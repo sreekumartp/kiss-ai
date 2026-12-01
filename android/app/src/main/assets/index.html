@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ATLAS_BUILD="ecc4c2e2eaa4";</script>
+<script>window.ATLAS_BUILD="30da0e9ae58f";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The K.I.S.S model for mastering AI</title>
@@ -589,6 +589,19 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
 .goallinks{display:inline-flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end}
 .goalclear{margin:10px 0 4px;padding:12px 14px;border:1px solid color-mix(in srgb,#C0392B 45%,var(--line));border-radius:10px;background:color-mix(in srgb,#C0392B 6%,var(--surface))}
 .goalclear p{margin:0 0 4px;font-size:.88rem}
+.maptip{position:fixed;z-index:70;max-width:320px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);box-shadow:0 10px 28px rgba(8,12,24,.18);font-size:.8rem;line-height:1.4;pointer-events:none}
+.maptip[hidden]{display:none}
+.maptip .tipmeta{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--muted)}
+.maptip .tipmeta .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.maptip .tiptitle{margin:3px 0 4px;font-family:var(--font-display);font-size:.98rem;font-weight:700;line-height:1.2}
+.maptip .tipkey{font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);vertical-align:1px}
+.maptip .tipdesc{margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.maptip .tipfacts{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--muted);font-size:.74rem}
+.maptip .tipfacts b{color:var(--fg)}
+.maptip .tipfacts b.r-i,.maptip .tipfacts b.r-k,.maptip .tipfacts b.r-s,.maptip .tipfacts b.r-x{display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:4px;background:var(--rc);color:var(--on-r);font-family:var(--font-mono);font-size:.62rem}
+.maptip .tiprole{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:.76rem}
+.maptip .tiphint{margin-top:6px;font-size:.7rem;color:var(--muted);font-style:italic}
+@media (hover:none){ .maptip{display:none!important} }
 .goalmark{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--accent)}
 .ctabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--surface-2);margin-bottom:8px}
 .ctabs button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;color:var(--muted)}
@@ -2833,8 +2846,10 @@ function renderGraph(){
   const jb=nodeSel.append("g").attr("class","jobb").attr("transform",n=>`translate(${n.w-3},-1)`);
   jb.append("circle").attr("r",7); jb.append("text").attr("y",3).attr("text-anchor","middle");
   nodeSel.append("text").attr("class","sl").attr("x",10).attr("y",PH/2+3).attr("text-anchor","middle");
+  nodeSel.on("mouseenter.tip",(ev,n)=>tipShow(ev.currentTarget, ()=>topicTipHTML(n), ev)).on("mouseleave.tip", tipHide)
+    .on("focus.tip",(ev,n)=>tipShow(ev.currentTarget, ()=>topicTipHTML(n))).on("blur.tip", tipHide).on("click.tip", tipHide);
   buildRoleColumn(); placeRoleColumn();
-  zoom = d3.zoom().scaleExtent([.2,2.5]).clickDistance(5).on("zoom", e=>{ root.attr("transform", e.transform); updateHScroll(e.transform); });
+  zoom = d3.zoom().scaleExtent([.2,2.5]).clickDistance(5).on("start.tip", ()=>tipHide()).on("zoom", e=>{ root.attr("transform", e.transform); updateHScroll(e.transform); });
   svg.call(zoom).on("dblclick.zoom", null);
   svg.on("click", ()=> { const rk=document.getElementById("rolekey"); if(rk.classList.contains("open")){ rk.classList.remove("open"); document.getElementById("rkfold").setAttribute("aria-expanded","false"); return; }
     if(state.sel) select(null); else if(state.role){ state.role=null; select(null); } });
@@ -2880,11 +2895,53 @@ function buildRoleColumn(){
   roleSel.filter(d=>d.hdr).append("text").attr("class","rfam").attr("y",4).text(d=>d.label);
   const rn = roleSel.filter(d=>!d.hdr).attr("tabindex",0).attr("role","button").attr("aria-label", d=>`${d.r.name}: open learning path`)
     .on("click",(ev,d)=>{ ev.stopPropagation(); openRolePath(d.r.id); })
-    .on("keydown",(ev,d)=>{ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); openRolePath(d.r.id); } });
+    .on("keydown",(ev,d)=>{ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); openRolePath(d.r.id); } })
+    .on("mouseenter.tip",(ev,d)=>tipShow(ev.currentTarget, ()=>roleTipHTML(d.r), ev)).on("mouseleave.tip", tipHide)
+    .on("focus.tip",(ev,d)=>tipShow(ev.currentTarget, ()=>roleTipHTML(d.r))).on("blur.tip", tipHide).on("click.tip", tipHide);
   rn.append("rect").attr("class","hit").attr("x",-6).attr("y",-ROWH/2-2).attr("width",d=>d.w+12).attr("height",ROWH+4);
   rn.append("rect").attr("class","pill").attr("y",-PH/2-1).attr("width",d=>d.w).attr("height",PH+2).attr("rx",(PH+2)/2);
   rn.append("text").attr("class","lbl").attr("x",14).attr("y",4).text(d=>d.label);
 }
+/* ---------- Map tooltips ----------
+   Hovering (mouse) or focusing (keyboard) a topic or role on the map shows what it is: area and
+   level, a short description, what it builds on and unlocks, your rung and, with a role shown,
+   what the role needs. Touch screens skip it: a tap opens the topic straight away. */
+let tipTimer=null;
+const tipEl = (()=>{ const d=document.createElement("div"); d.className="maptip"; d.id="maptip"; d.setAttribute("role","tooltip"); d.hidden=true; document.body.appendChild(d); return d; })();
+function tipShow(el, html, ev){
+  if(ev && ev.sourceCapabilities && ev.sourceCapabilities.firesTouchEvents) return;
+  if(ev && !matchMedia("(hover: hover)").matches) return;
+  clearTimeout(tipTimer);
+  tipTimer=setTimeout(()=>{
+    if(!el.isConnected || state.view!=="graph") return;
+    tipEl.innerHTML=html(); tipEl.hidden=false; el.setAttribute("aria-describedby","maptip");
+    const r=el.getBoundingClientRect(), t=tipEl.getBoundingClientRect(), m=8, vw=innerWidth, vh=innerHeight;
+    let x=Math.min(Math.max(m, r.left), vw-t.width-m), y=r.top-t.height-10;
+    if(y<m) y=r.bottom+10; if(y+t.height>vh-m) y=Math.max(m, vh-t.height-m);
+    tipEl.style.left=x+"px"; tipEl.style.top=y+"px";
+  }, ev ? 280 : 0);
+}
+function tipHide(){ clearTimeout(tipTimer); if(!tipEl.hidden){ tipEl.hidden=true; document.querySelectorAll('[aria-describedby="maptip"]').forEach(e=>e.removeAttribute("aria-describedby")); } }
+function topicTipHTML(n){
+  const st=getStage(n.id), si=STAGE_IDX[st], rungName = si>=0 ? KISS_STAGES[si].name : null;
+  let roleLine="";
+  if(state.role){ const role=ROLES.find(r=>r.id===state.role), t=roleTiers(role), need=rolePath(role).get(n), jc=jobTopicCounts(role.id).get(n.id), j=JOBS[role.id];
+    const RN={i:"Information (be aware of it)",k:"Knowledge (teach it)",s:"Skill (build it)"};
+    roleLine = need ? `<div class="tiprole"><b>${esc(shortRole(role))}:</b> ${t.ess.has(n.id)?"essential":t.opt.has(n.id)?"optional":"background"} · needs ${RN[need]}${jc?` · asked in ${jc} of ${j.n} job posts`:""}</div>`
+      : `<div class="tiprole"><b>${esc(shortRole(role))}:</b> not needed for this role</div>`; }
+  return `<div class="tipmeta"><span class="dot" style="background:var(--d-${n.d})"></span>${esc(dName[n.d])} · Level ${n.lv} · ${esc(LEVELS[n.lv][0])}</div>
+    <div class="tiptitle">${esc(n.label)}${isNewTopic(n.id)?` <span class="newtag-h">NEW</span>`:""}${HAND[n.id]?` <span class="tipkey">Key topic</span>`:""}</div>
+    <p class="tipdesc">${esc(n.desc)}</p>
+    <div class="tipfacts"><span>${n.pre.length ? `Builds on <b>${n.pre.length}</b> topic${n.pre.length>1?"s":""}` : "A starting point"}</span><span>Unlocks <b>${n.nDesc}</b></span><span>${rungName ? `You: <b class="${rc(st)}">${STAGE_LETTER[st]}</b> ${rungName}` : "Not marked yet"}</span></div>
+    ${roleLine}<div class="tiphint">Click for the K.I.S.S ladder, study list and resources</div>`;
+}
+function roleTipHTML(r){
+  const need=rolePath(r), {met}=roleGap(need), j=JOBS[r.id];
+  return `<div class="tipmeta">Role · ${esc(ROLE_FAMILIES[r.fam])}</div><div class="tiptitle">${esc(r.name)}</div><p class="tipdesc">${esc(r.does)}</p>
+    <div class="tipfacts"><span><b>${(PHASES[r.id]||[]).length}</b> phases</span><span>Ready: <b>${Math.round(met/need.size*100)}%</b></span>${j&&j.skills[0]?`<span>Most asked: ${esc(j.skills[0].s.replace(/ \(.*$/,""))}</span>`:""}</div>
+    <div class="tiphint">Click to show this role's learning path</div>`;
+}
+window.addEventListener("scroll", tipHide, true); window.addEventListener("blur", tipHide);
 function placeRoleColumn(){
   if(!roleSel) return;
   const items=roleSel.data(), vis=nodes.filter(n=>!n.hidden), band=roleColG.select("rect.roleband"), tn=roleColG.select("text.colnum"), tm=roleColG.select("text.rolename");
