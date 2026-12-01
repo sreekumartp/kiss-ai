@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ATLAS_BUILD="10f03dca2f36";</script>
+<script>window.ATLAS_BUILD="70ed11f3d122";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The K.I.S.S model for mastering AI</title>
@@ -609,6 +609,13 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
 .maptip .tipfacts b{color:var(--fg)}
 .maptip .tipfacts b.r-i,.maptip .tipfacts b.r-k,.maptip .tipfacts b.r-s,.maptip .tipfacts b.r-x{display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:4px;background:var(--rc);color:var(--on-r);font-family:var(--font-mono);font-size:.62rem}
 .maptip .tiprole{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:.76rem}
+.maptip .tiproles{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.maptip .tiprh{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.maptip .tiprl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px}
+.maptip .tiprk{font-size:.72rem;color:var(--muted);margin-right:2px}
+.maptip .tipchip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--surface-2);font-size:.74rem;font-weight:600}
+.maptip .tipchip b{font-family:var(--font-mono);font-size:.66rem;color:var(--muted)}
+.maptip .tipnone{margin:0;font-size:.74rem;color:var(--muted)}
 .maptip .tiphint{margin-top:6px;font-size:.7rem;color:var(--muted);font-style:italic}
 @media (hover:none){ .maptip{display:none!important} }
 .goalmark{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--accent)}
@@ -2946,7 +2953,19 @@ function topicTipHTML(n){
     <div class="tiptitle">${esc(n.label)}${isNewTopic(n.id)?` <span class="newtag-h">NEW</span>`:""}${HAND[n.id]?` <span class="tipkey">Key topic</span>`:""}</div>
     <p class="tipdesc">${esc(n.desc)}</p>
     <div class="tipfacts"><span>${n.pre.length ? `Builds on <b>${n.pre.length}</b> topic${n.pre.length>1?"s":""}` : "A starting point"}</span><span>Unlocks <b>${n.nDesc}</b></span><span>${rungName ? `You: <b class="${rc(st)}">${STAGE_LETTER[st]}</b> ${rungName}` : "Not marked yet"}</span></div>
-    ${roleLine}<div class="tiphint">Click for the K.I.S.S ladder, study list and resources</div>`;
+    ${n.d==="app" ? appRolesTipHTML(n) : ""}${roleLine}<div class="tiphint">Click for the K.I.S.S ladder, study list and resources</div>`;
+}
+// Applied AI topics: which roles include the area in their learning path, and which roles' job
+// posts ask for it.
+function appRolesTipHTML(n){
+  const ess=[], opt=[];
+  ROLES.forEach(r=>{ const t=roleTiers(r); if(t.ess.has(n.id)) ess.push(r); else if(t.opt.has(n.id)) opt.push(r); });
+  const jobs=jobRolesFor(n.id).filter(x=>!ess.includes(x.r) && !opt.includes(x.r));
+  const list=(label, rs, f)=>rs.length ? `<div class="tiprl"><span class="tiprk">${label}</span>${rs.map(f).join("")}</div>` : "";
+  const chip=r=>`<span class="tipchip">${esc(shortRole(r))}</span>`;
+  const body = list("Essential for", ess, chip) + list("Optional for", opt, chip)
+    + list("Asked for in job posts of", jobs.slice(0,4), x=>`<span class="tipchip">${esc(shortRole(x.r))} <b>${x.c}/${x.n}</b></span>`);
+  return `<div class="tiproles"><div class="tiprh">Roles linked to this area</div>${body || `<p class="tipnone">No role's learning path includes it yet. Make it your own goal from the topic.</p>`}</div>`;
 }
 function roleTipHTML(r){
   const need=rolePath(r), {met}=roleGap(need), j=JOBS[r.id];
