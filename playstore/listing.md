@@ -40,6 +40,7 @@ YOUR PROGRESS, YOUR WAY
 • Study groups: learn with others on the same goal, ask questions and share progress
 • Job market signals: see what real job postings ask for in each role, by region
 • Compare up to 3 roles side by side: time to learn, shared topics and switching cost
+• Courses for every role: online courses, certifications and in-person university options
 • New: AI Regulatory & Compliance Specialist role and Sector AI Regulation (FDA, EU MDR, finance, automotive)
 • Back up and restore at any time
 • No ads, no tracking
