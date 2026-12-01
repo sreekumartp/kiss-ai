@@ -566,6 +566,9 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
 .cmpsw li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.9rem}
 .cmpsw .cmparrow{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px}
 .cmpsw .save{color:var(--r-s);font-weight:700}
+.cmpshare{margin:4px 0}
+.cmpords{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cmpsw li.cmpord{padding:6px 10px;border:0;border-left:3px solid var(--line);border-radius:0;background:transparent;font-size:.86rem}
 .cmpacts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
 .cmpacts>div{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:10px}
 .cmpacts .btn{width:100%}
@@ -3778,9 +3781,17 @@ function cmpHTML(ids){
   const glabel = gr => gr.who.length===n ? (n===2?"Needed by both":"Needed by all 3") : gr.who.length>1 ? gr.who.map(d=>d.L).join(" + ")+" only" : "Only "+gr.who[0].L+" · "+esc(shortRole(gr.who[0].r));
   const overlap = `<p class="none" style="margin-top:0">Every topic on the roles' learning paths, grouped by which roles need it.</p>` + groups.map((gr,k)=>`<details class="cmpgrp" ${k===0?"open":""}><summary><span class="cw"><span class="cmpwhoall">${gr.who.map(cmpBadge).join("")}</span> ${glabel(gr)}</span><b>${gr.list.length}</b></summary><div class="links">${gr.list.map(t=>itemHTML(t)).join("")}</div></details>`).join("");
 
-  const sw=[]; D.forEach(a=>D.forEach(b=>{ if(a===b) return; const known=new Set([...knownNow(b.path), ...a.t.all]); const p=ttPlan(b.path,b.set,known); sw.push({a,b,p}); }));
-  const switching = `<p class="none" style="margin-top:0">If you finish one role's path first, how much is left for another. Useful for picking a first role and a backup.</p><ul class="cmpsw">${sw.map(({a,b,p})=>{ const saved=b.plan.hours-p.hours;
-    return `<li><div class="cmparrow">${cmpBadge(a)} ${esc(shortRole(a.r))} <span aria-hidden="true">→</span> ${cmpBadge(b)} ${esc(shortRole(b.r))}</div>${p.todo} more topic${p.todo===1?"":"s"}, about <b>${p.hours} h</b> (${p.weeks} weeks) instead of ${b.plan.hours} h. ${saved>0?`<span class="save">Saves ${saved} h</span>`:""}</li>`; }).join("")}</ul>`;
+  const after=(a,b)=>ttPlan(b.path,b.set,new Set([...knownNow(b.path), ...a.t.ess]));
+  const pairs=[]; D.forEach((a,i)=>D.forEach((b,j)=>{ if(j<=i) return;
+    const ab=after(a,b), ba=after(b,a), shared=[...a.t.ess].filter(id=>b.t.ess.has(id) && byId.has(id)).length;
+    pairs.push({a,b,ab,ba,shared,sa:b.plan.hours-ab.hours,sb:a.plan.hours-ba.hours}); }));
+  const switching = `<p class="none" style="margin-top:0">Topics two roles share only need learning once, so whichever role you learn first makes the other one shorter. Learning both takes the same total in either order; the order decides how soon you're ready for your first role.</p><ul class="cmpsw">${pairs.map(({a,b,ab,ba,shared,sa,sb})=>{
+    const tA=a.plan.hours+ab.hours, tB=b.plan.hours+ba.hours, first=a.plan.hours<=b.plan.hours?a:b, other=first===a?b:a, gap=Math.abs(a.plan.hours-b.plan.hours);
+    const line=(x,y,p)=>`<li class="cmpord">Start with ${cmpBadge(x)} <b>${esc(shortRole(x.r))}</b>: ready in <b>${x.plan.hours} h</b>, then ${cmpBadge(y)} ${esc(shortRole(y.r))} in <b>${p.hours} h</b> more (${p.todo} topic${p.todo===1?"":"s"}) · ${x.plan.hours+p.hours} h in all</li>`;
+    return `<li><div class="cmparrow">${cmpBadge(a)} ${esc(shortRole(a.r))} <span aria-hidden="true">+</span> ${cmpBadge(b)} ${esc(shortRole(b.r))}</div>
+      <p class="cmpshare">They share <b>${shared} essential topic${shared===1?"":"s"}</b>, so learning one first saves <span class="save">${sa===sb?`${sa} h`:`${Math.min(sa,sb)}–${Math.max(sa,sb)} h`}</span> on the other${sa===sb?", in either order":""}.</p>
+      <ul class="cmpords">${line(a,b,ab)}${line(b,a,ba)}</ul>
+      <p class="cmpshare">${gap ? `Start with <b>${esc(shortRole(first.r))}</b> to be ready for a first role about <b>${gap} h</b> sooner.` : "Both orders get you to a first role equally fast."}${Math.abs(tA-tB)>0?` Total differs by ${Math.abs(tA-tB)} h because of topics you already know.`:""}</p></li>`; }).join("")}</ul>`;
 
   const stages = CMP_BANDS.map(([name,fn])=>{ const per=D.map(d=>[...d.t.all].map(id=>byId.get(id)).filter(t=>t && fn(t.lv)).sort((a,b)=>a.lv-b.lv||a.label.localeCompare(b.label)));
     if(per.every(x=>!x.length)) return "";
