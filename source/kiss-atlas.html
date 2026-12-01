@@ -99,6 +99,12 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px}
 .edge.on{stroke:var(--c);opacity:.85;stroke-width:1.5}
 .edge.hov{stroke:var(--fg);opacity:.95;stroke-width:1.8}
 .edge.dim{opacity:.05}
+#map .edge.adjin,#map .edge.adjout{stroke:var(--c);opacity:1;stroke-width:2.6;stroke-dasharray:none}
+#map .edge.adjout{stroke-dasharray:6 4}
+.lkey{margin-right:8px;vertical-align:1px}
+.lkey line{stroke:var(--c,var(--fg));stroke-width:2.6}
+.lkey.dash line{stroke-dasharray:6 4}
+.node.adjn rect.pill{stroke:var(--c);stroke-width:1.8}
 .node{cursor:pointer;transition:opacity .2s}
 .node rect.hit{fill:transparent!important;stroke:none!important}
 .node rect{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 40%,var(--line));stroke-width:1}
@@ -3155,10 +3161,16 @@ function applyHighlight(){
   const key=document.getElementById("rolekey");
   if(key){ key.hidden=false; key.classList.toggle("norole", !tiers); document.getElementById("rkrolelbl").textContent = state.role ? shortRole(ROLES.find(x=>x.id===state.role)) : "Choose a role";
     key.querySelectorAll("[data-rf]").forEach(b=>b.setAttribute("aria-pressed", String(!!roleFilter[b.dataset.rf]))); }
-  nodeSel.classed("sel", n=>n===sel).classed("on", n=>!!act && act.has(n) && n!==sel).classed("dim", n=>!!act && !act.has(n));
-  links.classed("on", e=>!!act && act.has(e.s) && act.has(e.t)).classed("dim", e=>!!act && !(act.has(e.s)&&act.has(e.t)))
-    .style("--c", e=> act && act.has(e.s)&&act.has(e.t) ? `var(--d-${(sel||e.t).d})` : null);
+  // A selected topic's direct prerequisites and the topics it directly unlocks stay visible, and the
+  // edges to them are drawn bold: solid in the topic's colour into it, dashed out of it.
+  const adj = sel ? new Set([...sel.pre, ...sel.kids]) : null, isAdj = e => !!sel && (e.s===sel || e.t===sel);
+  nodeSel.classed("sel", n=>n===sel).classed("on", n=>!!act && act.has(n) && n!==sel).classed("dim", n=>!!act && !act.has(n) && !(adj && adj.has(n)))
+    .classed("adjn", n=>!!adj && adj.has(n));
+  links.classed("on", e=>!!act && act.has(e.s) && act.has(e.t)).classed("dim", e=>!!act && !(act.has(e.s)&&act.has(e.t)) && !isAdj(e))
+    .classed("adjin", e=>!!sel && e.t===sel).classed("adjout", e=>!!sel && e.s===sel)
+    .style("--c", e=> (act && act.has(e.s)&&act.has(e.t)) || isAdj(e) ? `var(--d-${(sel||e.t).d})` : null);
   edgeSel.filter(".on").raise(); if(redSel) redSel.filter(".on").raise();
+  edgeSel.filter(".adjin,.adjout").raise(); if(redSel) redSel.filter(".adjin,.adjout").raise();
   if(moved){ if(focusKey!=="off" && !sel) fitFocus(); else if(focusKey==="off" && state.role && !sel && state.view==="graph") fitNodes([...rolePath(ROLES.find(x=>x.id===state.role)).keys()]); }
   if(roleSel) roleSel.filter(d=>!d.hdr).classed("cur", d=>d.r.id===state.role);
   updateDomNote();
@@ -3186,10 +3198,11 @@ function renderPanel(){
     ${n.f?`<div class="formula" aria-label="Key idea">${esc(n.f)}</div>`:""}
     <button class="openbtn" data-open="${n.id}">Topics to cover &amp; learning resources</button>
     <div class="stats"><div><b>${n.pre.length}</b><span>direct prerequisites</span></div><div><b>${n.nAnc}</b><span>topics underneath</span></div><div><b>${n.nDesc}</b><span>topics it unlocks</span></div></div>
-    <h3>Builds directly on</h3>
+    <h3><svg class="lkey" width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4"/></svg>Builds directly on</h3>
     ${pre.length?`<div class="links">${pre.map(itemHTML).join("")}</div>`:`<p class="none">Nothing. This is a starting point.</p>`}
-    <h3>Leads directly to</h3>
+    <h3><svg class="lkey dash" width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4"/></svg>Leads directly to</h3>
     ${kids.length?`<div class="links">${kids.map(itemHTML).join("")}</div>`:`<p class="none">Nothing yet. This is at the current frontier.</p>`}
+    <p class="none">On the map, bold lines join this topic to these: solid from what it builds on, dashed to what it leads to.</p>
     <div class="modes" role="group" aria-label="Highlight">
       <button data-mode="pre" aria-pressed="${state.mode==="pre"}">Learning path (${n.nAnc})</button>
       <button data-mode="kids" aria-pressed="${state.mode==="kids"}">What it unlocks (${n.nDesc})</button>
