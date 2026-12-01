@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ATLAS_BUILD="b6caf1a06954";</script>
+<script>window.ATLAS_BUILD="34cee6e22da8";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The K.I.S.S model for mastering AI</title>
@@ -81,7 +81,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:var(--bg)}
 #map:active{cursor:grabbing}
 .zoombtns[hidden],.hint[hidden]{display:none}
-.zoombtns{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.zoombtns{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.zoombtns button.znorole{width:auto;max-width:200px;padding:0 12px;border-radius:999px;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg);box-shadow:0 2px 8px rgba(8,12,24,.12)}
+.zoombtns button.znorole[hidden]{display:none}
 .zoombtns button{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-weight:600}
 .hscroll{position:absolute;left:12px;right:64px;bottom:10px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--surface-2) 90%,transparent);border:1px solid var(--line);cursor:pointer;touch-action:none;z-index:4}
 .hscroll[hidden]{display:none}
@@ -779,6 +781,7 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
         <div class="hthumb" id="hthumb"></div>
       </div>
       <div class="zoombtns" id="zoombtns">
+        <button id="znorole" class="znorole" hidden title="Leave this role and show the whole map"><span aria-hidden="true">✕</span> <span id="znorolelbl">Clear role</span></button>
         <button id="zreset" aria-label="Reset to the default view" title="Reset to the default view">⟲</button>
         <button id="zin" aria-label="Zoom in">+</button>
         <button id="zout" aria-label="Zoom out">−</button>
@@ -3189,6 +3192,7 @@ function applyHighlight(){
   if(moved){ if(focusKey!=="off" && !sel) fitFocus(); else if(focusKey==="off" && state.role && !sel && state.view==="graph") fitNodes([...rolePath(ROLES.find(x=>x.id===state.role)).keys()]); }
   if(roleSel) roleSel.filter(d=>!d.hdr).classed("cur", d=>d.r.id===state.role);
   updateDomNote();
+  { const zr=document.getElementById("znorole"); if(zr){ const r=state.role && ROLES.find(x=>x.id===state.role); zr.hidden=!r; if(r){ document.getElementById("znorolelbl").textContent="Clear role"; zr.setAttribute("aria-label", `Clear role ${r.name} and show the whole map`); } } }
   const fb=document.getElementById("rkfocus"); if(fb) fb.setAttribute("aria-pressed", String(focusOn && !focusPaused));
   const fold=document.getElementById("rkfoldlbl"); if(fold) fold.textContent = state.role ? ROLES.find(x=>x.id===state.role).name.replace(/ \(.*\)$/,"") : "Choose a role";
   updateMapbar();
@@ -3739,6 +3743,9 @@ function resetView(){
   if(location.hash){ try{ history.replaceState(null,"", state.role ? "#role-"+state.role : location.pathname+location.search); }catch(e){} }
 }
 document.getElementById("zreset").onclick=resetView;
+// Clear role: leave the current role and go back to the whole map's default view.
+function clearRole(){ state.role=null; roleDetail=null; resetView(); }
+document.getElementById("znorole").onclick=clearRole;
 
 /* ---------- Roles UI ---------- */
 function fitNodes(list, anim=true){
