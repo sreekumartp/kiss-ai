@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.ATLAS_BUILD="70ed11f3d122";</script>
+<script>window.ATLAS_BUILD="97e6bfcf75ed";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The K.I.S.S model for mastering AI</title>
@@ -104,6 +104,14 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px}
 .rnode:focus{outline:none}
 .rnode.cur rect.pill{fill:var(--accent);stroke:var(--accent)}
 .rnode.cur text.lbl{fill:var(--on-c)}
+.rolelinks{pointer-events:none}
+.rlink{fill:none;stroke:var(--d-app);stroke-width:2.2;opacity:.95}
+.rlink.rl-opt{stroke-dasharray:7 4}
+.rlink.rl-job{stroke-dasharray:2 4;stroke-width:1.8;opacity:.8}
+.rolecol.haslinks .rnode:not(.linked):not(.cur){opacity:.35}
+.rnode.linked rect.pill{stroke:var(--d-app);stroke-width:2.2;fill:color-mix(in srgb,var(--d-app) 14%,var(--surface))}
+.rnode.linked.linkopt rect.pill{stroke-dasharray:5 3}
+.rnode.linked.linkjob rect.pill{stroke-dasharray:2 3;stroke-width:1.6}
 .rhdr text.rfam{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;fill:var(--muted)}
 .colband.appband{fill:color-mix(in srgb,var(--d-app) 10%,var(--bg))}
 .colname.appname{fill:var(--d-app)}
@@ -615,6 +623,7 @@ aside .rsec{background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
 .maptip .tiprk{font-size:.72rem;color:var(--muted);margin-right:2px}
 .maptip .tipchip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--surface-2);font-size:.74rem;font-weight:600}
 .maptip .tipchip b{font-family:var(--font-mono);font-size:.66rem;color:var(--muted)}
+.maptip .tipkeyl{font-size:.68rem;color:var(--muted);margin-bottom:2px}
 .maptip .tipnone{margin:0;font-size:.74rem;color:var(--muted)}
 .maptip .tiphint{margin-top:6px;font-size:.7rem;color:var(--muted);font-style:italic}
 @media (hover:none){ .maptip{display:none!important} }
@@ -2836,6 +2845,7 @@ const svg = d3.select("#map");
 // link between two topics in the same column (drawn as a loop on the left) is clear.
 svg.append("defs").html(`<marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg)"/></marker>`);
 const root = svg.append("g");
+let roleLinkG = null, roleLinkHover = null;
 let nodeSel, edgeSel, zoom, maxLen, roleSel = null, roleColG = null, roleCol = {x0:0,x1:0,y0:0,y1:0};
 function renderGraph(){
   maxLen = layout();
@@ -2866,6 +2876,9 @@ function renderGraph(){
   const jb=nodeSel.append("g").attr("class","jobb").attr("transform",n=>`translate(${n.w-3},-1)`);
   jb.append("circle").attr("r",7); jb.append("text").attr("y",3).attr("text-anchor","middle");
   nodeSel.append("text").attr("class","sl").attr("x",10).attr("y",PH/2+3).attr("text-anchor","middle");
+  nodeSel.on("mouseenter.rl",(ev,n)=>{ if(n.d==="app" && matchMedia("(hover: hover)").matches){ roleLinkHover=n; updateRoleLinks(); } })
+    .on("mouseleave.rl",()=>{ if(roleLinkHover){ roleLinkHover=null; updateRoleLinks(); } })
+    .on("focus.rl",(ev,n)=>{ if(n.d==="app"){ roleLinkHover=n; updateRoleLinks(); } }).on("blur.rl",()=>{ if(roleLinkHover){ roleLinkHover=null; updateRoleLinks(); } });
   nodeSel.on("mouseenter.tip",(ev,n)=>tipShow(ev.currentTarget, ()=>topicTipHTML(n), ev)).on("mouseleave.tip", tipHide)
     .on("focus.tip",(ev,n)=>tipShow(ev.currentTarget, ()=>topicTipHTML(n))).on("blur.tip", tipHide).on("click.tip", tipHide);
   buildRoleColumn(); placeRoleColumn();
@@ -2903,6 +2916,7 @@ const itemHTML = n => `<button class="item" data-id="${n.id}" style="--c:var(--d
    Tapping a role opens its learning path (the map focuses on it and the panel shows its phases).
    In desktop focus view the column sits beside the packed path; on phones it becomes a band below it. */
 function buildRoleColumn(){
+  roleLinkG = root.append("g").attr("class","rolelinks");
   roleColG = root.append("g").attr("class","rolecol");
   roleColG.append("rect").attr("class","colband roleband").attr("rx",14);
   roleColG.append("text").attr("class","colnum").text("LEARNING PATHS");
@@ -2957,6 +2971,29 @@ function topicTipHTML(n){
 }
 // Applied AI topics: which roles include the area in their learning path, and which roles' job
 // posts ask for it.
+// Links from an Applied AI topic to the roles in the Roles column that include it (solid: essential,
+// dashed: optional) or whose job posts ask for it (dotted). Shown while hovering the topic, and
+// while it is selected.
+function appRoleLinks(n){
+  const out=[];
+  ROLES.forEach(r=>{ const t=roleTiers(r); if(t.ess.has(n.id)) out.push({r, k:"ess"}); else if(t.opt.has(n.id)) out.push({r, k:"opt"}); });
+  jobRolesFor(n.id).forEach(x=>{ if(!out.some(o=>o.r===x.r)) out.push({r:x.r, k:"job"}); });
+  return out;
+}
+function updateRoleLinks(){
+  if(!roleLinkG || !roleSel) return;
+  const sel=state.sel && byId.get(state.sel), n = roleLinkHover || (sel && sel.d==="app" ? sel : null);
+  const links = n && !n.hidden && state.view==="graph" ? appRoleLinks(n) : [];
+  const pos=new Map(roleSel.data().filter(d=>!d.hdr).map(d=>[d.r.id,d]));
+  const data=links.map(l=>({...l, d:pos.get(l.r.id)})).filter(l=>l.d);
+  roleLinkG.selectAll("path").data(data, l=>l.r.id).join("path").attr("class", l=>"rlink rl-"+l.k)
+    .attr("d", l=>{ const x1=n.x+n.w, y1=n.y, x2=l.d.x, y2=l.d.y;
+      if(focusVertical){ const ax=n.x+n.w/2, ay=n.y+PH/2, bx=x2+l.d.w/2, by=y2-PH/2, dy=Math.max(18,(by-ay)/2); return `M${ax},${ay} C${ax},${ay+dy} ${bx},${by-dy} ${bx},${by}`; }
+      const dx=Math.max(40,Math.min(160,(x2-x1)/2)); return `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`; });
+  const kind=new Map(data.map(l=>[l.r.id,l.k]));
+  roleSel.filter(d=>!d.hdr).classed("linked", d=>kind.has(d.r.id)).classed("linkopt", d=>kind.get(d.r.id)==="opt").classed("linkjob", d=>kind.get(d.r.id)==="job");
+  roleColG.classed("haslinks", data.length>0);
+}
 function appRolesTipHTML(n){
   const ess=[], opt=[];
   ROLES.forEach(r=>{ const t=roleTiers(r); if(t.ess.has(n.id)) ess.push(r); else if(t.opt.has(n.id)) opt.push(r); });
@@ -2965,7 +3002,7 @@ function appRolesTipHTML(n){
   const chip=r=>`<span class="tipchip">${esc(shortRole(r))}</span>`;
   const body = list("Essential for", ess, chip) + list("Optional for", opt, chip)
     + list("Asked for in job posts of", jobs.slice(0,4), x=>`<span class="tipchip">${esc(shortRole(x.r))} <b>${x.c}/${x.n}</b></span>`);
-  return `<div class="tiproles"><div class="tiprh">Roles linked to this area</div>${body || `<p class="tipnone">No role's learning path includes it yet. Make it your own goal from the topic.</p>`}</div>`;
+  return `<div class="tiproles"><div class="tiprh">Roles linked to this area</div>${ess.length+opt.length+jobs.length ? `<div class="tipkeyl">Lines to the Roles column: solid essential · dashed optional · dotted job posts</div>` : ""}${body || `<p class="tipnone">No role's learning path includes it yet. Make it your own goal from the topic.</p>`}</div>`;
 }
 function roleTipHTML(r){
   const need=rolePath(r), {met}=roleGap(need), j=JOBS[r.id];
@@ -3214,6 +3251,7 @@ function applyHighlight(){
   edgeSel.filter(".adjin,.adjout").raise(); if(redSel) redSel.filter(".adjin,.adjout").raise();
   if(moved){ if(focusKey!=="off" && !sel) fitFocus(); else if(focusKey==="off" && state.role && !sel && state.view==="graph") fitNodes([...rolePath(ROLES.find(x=>x.id===state.role)).keys()]); }
   if(roleSel) roleSel.filter(d=>!d.hdr).classed("cur", d=>d.r.id===state.role);
+  updateRoleLinks();
   updateDomNote();
   { const zr=document.getElementById("znorole"); if(zr){ const r=state.role && ROLES.find(x=>x.id===state.role); zr.hidden=!r; if(r){ document.getElementById("znorolelbl").textContent="Clear role"; zr.setAttribute("aria-label", `Clear role ${r.name} and show the whole map`); } } }
   const fb=document.getElementById("rkfocus"); if(fb) fb.setAttribute("aria-pressed", String(focusOn && !focusPaused));
