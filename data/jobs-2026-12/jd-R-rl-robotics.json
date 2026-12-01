@@ -1,0 +1,28 @@
+{"roles":[{"role":"rl-robotics",
+"title_variants":["Robotics AI Engineer - Robot Learning","Senior Robot Learning Engineer","Physical AI - Research Lead","Robotics Engineer"],
+"postings":[
+{"title":"Robotics AI Engineer - Robot Learning","company":"Janicki Industries","location":"Sedro-Woolley, WA, US","region":"US","url":"https://to.indeed.com/aawvc4p2wpjk","posted":"2026-11-10","requirements":["imitation learning and reinforcement learning","vision-language-action models (Isaac GR00T)","NVIDIA Isaac Sim / Isaac Lab / Omniverse","computer vision (YOLO, segmentation, depth)","Python and PyTorch"]},
+{"title":"Senior Robot Learning Engineer","company":"LightSpeed Build Technologies","location":"Northbrook, IL, US","region":"US","url":"https://to.indeed.com/aagbnjbhp9v7","posted":"2026-10-28","requirements":["imitation learning and RL on real hardware","force / impedance control","teleoperation data pipelines","PyTorch, Python and C++","ROS2, Docker, CI","preferred: VLA, diffusion policy / ACT","preferred: sim-to-real (Isaac Sim, MuJoCo)","preferred: bimanual manipulation, MCAP/rosbag"]},
+{"title":"Physical AI - Research Lead","company":"Wipro","location":"Bengaluru, India","region":"IN","url":"https://to.indeed.com/aa8q4xyzjnlj","posted":"2026-08-05","requirements":["PhD + 5 years","perception, motion planning, control","reinforcement learning","simulation (Isaac / Omniverse)","Python, C++, ROS","research publications","team leadership"]},
+{"title":"Robotics Engineer","company":"Teradyne (Universal Robots)","location":"Bengaluru, India","region":"IN","url":"https://to.indeed.com/aashlbd2fnvy","posted":"2026-05-20","requirements":["ROS2","Python and C++","PyTorch","kinematics, motion planning, control","RGBD / LiDAR perception","Isaac Sim","preferred: sim-to-real, RL / imitation learning, VLA"]}
+],
+"skills":[
+{"skill":"Reinforcement learning (policy learning, PPO)","count":4,"regions":["US","IN"],"topics":["ppo","polgrad","mdp"]},
+{"skill":"Imitation learning (behaviour cloning, ACT)","count":3,"regions":["US","IN"],"topics":["offlinerl","diffpolicy"]},
+{"skill":"Vision-language-action models (GR00T, VLA)","count":3,"regions":["US","IN"],"topics":["embodied","vlm"]},
+{"skill":"Simulation & sim-to-real (Isaac Sim/Lab, MuJoCo, Omniverse)","count":4,"regions":["US","IN"],"topics":["sim2real"]},
+{"skill":"Python","count":4,"regions":["US","IN"],"topics":["programming"]},
+{"skill":"C++","count":3,"regions":["US","IN"],"topics":["programming"]},
+{"skill":"PyTorch","count":3,"regions":["US","IN"],"topics":["frameworks"]},
+{"skill":"ROS / ROS2","count":3,"regions":["US","IN"],"topics":["robotics"]},
+{"skill":"Kinematics, motion planning & control (force/impedance)","count":3,"regions":["US","IN"],"topics":["robotics"]},
+{"skill":"Perception / computer vision (YOLO, segmentation, depth, RGBD, LiDAR)","count":3,"regions":["US","IN"],"topics":["detection","vision3d"]},
+{"skill":"Teleoperation & robot data pipelines (MCAP, rosbag)","count":1,"regions":["US"],"topics":["robotdata"]},
+{"skill":"Diffusion policy","count":1,"regions":["US"],"topics":["diffpolicy","ddpm"]},
+{"skill":"Docker / CI","count":1,"regions":["US"],"topics":["mlops"]},
+{"skill":"Research publications / PhD","count":1,"regions":["IN"],"topics":["mlresearch"]}
+],
+"soft_skills":["technical leadership of a research team (Wipro)","working hands-on with real hardware alongside mechanical/controls teams"],
+"region_specific":["US: industrial/manufacturing robot learning on real hardware; strong push toward VLA (GR00T), diffusion policy and teleop data","EU/UK: no Indeed postings found","India: research-lead and platform roles at Wipro / Universal Robots; PhD and publications for lead role; ROS2 + Isaac Sim common"],
+"path_hits":[],"path_unasked":[],"suggestions":[],
+"summary":"US postings focus on imitation learning, RL and VLA models deployed on real industrial robots, with Isaac Sim/MuJoCo sim-to-real and teleop data pipelines. India postings (Bengaluru) pair classic robotics (ROS2, kinematics, motion planning, perception) with RL and Isaac simulation, and the lead role asks for a PhD and publications. No Europe/UK postings were found on Indeed."}]}
